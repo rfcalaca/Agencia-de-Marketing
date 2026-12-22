@@ -1,0 +1,163 @@
+name: dark-mystery-youtube
+display_name: "Vídeo Dark - Youtube"
+description: >
+  Squad especializado em produção de vídeos dark/mistério para YouTube.
+  Pipeline completo: roteiro → cenas → narração (Kokoro TTS local) → imagens (FLUX.1-schnell local GPU)
+  → montagem com trilha sonora sutil e efeito de fuligem esfumaçada via FFmpeg.
+  Todo processamento de mídia roda localmente na GPU, sem APIs externas.
+version: "1.0.0"
+created: "2026-04-15"
+updated: "2026-04-15"
+performance_mode: alta-performance
+
+output:
+  versioned: true
+  folder_pattern: "{YYYY-MM-DD}_{HH-MM}_{slug}"
+  base_dir: pipeline/output
+
+creator:
+  name: Wil
+  type: personal_brand
+  niche: Mistérios, conspirações e segredos históricos
+  platforms:
+    - youtube
+  tone: narrativo, sombrio, cinematográfico
+
+formats:
+  - dark-mystery-youtube
+
+# Assets do squad (pasta pipeline/assets/)
+# - Trilha sonora: qualquer .mp3 ou .wav colocado em pipeline/assets/
+#   Arquivo atual: johan_benitez99co-street-295287.mp3
+# - Smoke overlay: pipeline/assets/smoke-overlay.webm (gerado automaticamente se não existir)
+
+# Referência visual (imagem anexada pelo usuário)
+# Estética alvo: fotorrealista escuro, iluminação dramática lateral/contra-luz,
+# tons quentes (laranja/dourado) sobre fundos escuros — estilo cinematográfico épico.
+# Exemplos: figuras humanas em paisagens abertas ao pôr-do-sol, luz volumétrica.
+
+pipeline:
+  - step: 1
+    id: checkpoint-tema
+    name: "Tema do Vídeo"
+    type: checkpoint
+    description: >
+      Wil informa o tema/título do vídeo a ser produzido.
+      Exemplos: "A profecia oculta de Nostradamus", "A conspiração por trás da morte de Nikola Tesla"
+    options:
+      - label: "Tema livre"
+        description: "Wil digita o tema — o Roteirista pesquisa e cria do zero"
+      - label: "Título específico"
+        description: "Wil informa título e diretrizes — o Roteirista adapta"
+      - label: "URL de referência"
+        description: "Wil envia URL de vídeo/artigo para o Roteirista usar como base"
+
+  - step: 2
+    id: roteirista-dark
+    name: "Roteirista Dark"
+    agent: roteirista-dark
+    execution: subagent
+    description: >
+      Pesquisa o tema, estrutura a narrativa em formato dark mystery,
+      divide em cenas numeradas e para cada cena define:
+      texto da narração, prompt de imagem FLUX, duração estimada.
+    output: pipeline/data/roteiro.md
+
+  - step: 3
+    id: checkpoint-roteiro
+    name: "Aprovação do Roteiro"
+    type: checkpoint
+    description: "Wil revisa o roteiro completo — texto, divisão de cenas e prompts de imagem"
+
+  - step: 4
+    id: revisor-dark
+    name: "Revisor Dark"
+    agent: revisor-dark
+    execution: subagent
+    description: >
+      Avalia o roteiro aprovado contra critérios de qualidade para vídeos dark mystery:
+      gancho, tensão narrativa, coerência visual, adequação dos prompts de imagem.
+    output: pipeline/data/review-roteiro.md
+
+  - step: 5
+    id: checkpoint-revisao
+    name: "Aprovação Pós-Revisão"
+    type: checkpoint
+    description: "Wil aprova o roteiro após revisão — aprovação libera geração de mídia"
+
+  - step: 6
+    id: gerador-cenas
+    name: "Gerador de Cenas"
+    agent: gerador-cenas
+    execution: subagent
+    description: >
+      Lê o roteiro aprovado e cria o arquivo estruturado de cenas (cenas.json)
+      com todos os metadados necessários para os agentes de mídia:
+      id da cena, texto narração, prompt FLUX, duração, nome de arquivo de saída.
+    output: pipeline/data/cenas.json
+
+  - step: 7
+    id: narrador-tts
+    name: "Narrador TTS"
+    agent: narrador-tts
+    execution: subagent
+    description: >
+      Para cada cena em cenas.json, gera o áudio da narração usando Kokoro TTS local (GPU).
+      Salva arquivos WAV por cena. Registra duração real de cada áudio gerado.
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/audio/
+
+  - step: 8
+    id: gerador-imagens-flux
+    name: "Gerador de Imagens FLUX"
+    agent: gerador-imagens-flux
+    execution: subagent
+    description: >
+      Para cada cena em cenas.json, gera a imagem usando FLUX.1-schnell via
+      Hugging Face diffusers na GPU local. Resolução 1920x1080 (16:9 YouTube).
+      Salva PNG por cena com nomenclatura cena-01.png, cena-02.png...
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/images/
+
+  - step: 9
+    id: checkpoint-midia
+    name: "Aprovação das Mídias"
+    type: checkpoint
+    description: >
+      Wil revisa as imagens geradas e os áudios de narração.
+      Pode solicitar regeneração de cenas específicas antes da montagem.
+
+  - step: 10
+    id: compositor-video
+    name: "Compositor de Vídeo"
+    agent: compositor-video
+    execution: subagent
+    description: >
+      Monta o vídeo final via FFmpeg:
+      1. Sincroniza imagem + áudio de narração por cena
+      2. Concatena todas as cenas em sequência
+      3. Adiciona trilha sonora de fundo (volume 0.08 — sutil)
+      4. Aplica efeito de fuligem esfumaçada (overlay em loop, opacidade ~15%)
+      5. Exporta MP4 1920x1080 @ 30fps com H.264 + AAC
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/dark-mystery.mp4
+
+  - step: 11
+    id: gerador-legendas
+    name: "Gerador de Legendas"
+    agent: gerador-legendas
+    execution: subagent
+    description: >
+      Gera o arquivo de legenda .srt sincronizado com as durações reais dos áudios TTS
+      e queima as legendas no vídeo final com estilo dark mystery (branco bold, borda preta).
+      Entrega dark-mystery.srt e dark-mystery-subtitled.mp4.
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/dark-mystery-subtitled.mp4
+
+  - step: 12
+    id: copy-youtube
+    name: "Copy YouTube"
+    agent: copy-youtube
+    execution: subagent
+    description: >
+      Gera os metadados completos para upload no YouTube:
+      3 opções de título otimizado (50-60 chars, keyword first),
+      descrição com SEO (gancho + tópicos + timestamps reais + fontes + CTA),
+      tags (12-15, máx 500 chars), sugestão de thumbnail copy e playlist.
+    output: pipeline/data/youtube-copy.md

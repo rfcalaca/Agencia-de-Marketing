@@ -1,0 +1,16 @@
+{
+  "squad": "meta-criativos-massa",
+  "status": "completed",
+  "step": { "current": 11, "total": 11, "label": "concluido" },
+  "agents": [
+    { "id": "bruno-brief",    "name": "Bruno Brief",    "icon": "🎯", "status": "idle", "deliverTo": null, "desk": { "col": 1, "row": 1 } },
+    { "id": "hugo-hook",      "name": "Hugo Hook",       "icon": "🪝", "status": "idle", "deliverTo": null, "desk": { "col": 2, "row": 1 } },
+    { "id": "clara-criativo", "name": "Clara Criativo",  "icon": "🎨", "status": "idle", "deliverTo": null, "desk": { "col": 3, "row": 1 } },
+    { "id": "nano-executor",  "name": "Nano Executor",   "icon": "🖼️", "status": "idle", "deliverTo": null, "desk": { "col": 1, "row": 2 } },
+    { "id": "vera-variacao",  "name": "Vera Variação",   "icon": "✏️", "status": "idle", "deliverTo": null, "desk": { "col": 2, "row": 2 } },
+    { "id": "rita-revisao",   "name": "Rita Revisão",    "icon": "🔍", "status": "idle", "deliverTo": null, "desk": { "col": 3, "row": 2 } }
+  ],
+  "handoff": null,
+  "startedAt": "2026-04-29T02:15:00Z",
+  "updatedAt": "2026-04-29T03:00:00Z"
+}

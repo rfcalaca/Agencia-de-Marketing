@@ -1,0 +1,6 @@
+id,name,title,icon,execution,path
+vitor-visao,Vitor Visão,Prompt Engineer de Vídeo,🎬,inline,./agents/vitor-visao.agent.md
+iago-imagem,Iago Imagem,Gerador de Imagens,🖼️,subagent,./agents/iago-imagem.agent.md
+bruno-browser,Bruno Browser,Operador Higgsfield,🤖,inline,./agents/bruno-browser.agent.md
+sara-session,Sara Session,Gerenciadora de Sessão,📋,inline,./agents/sara-session.agent.md
+renata-revisao,Renata Revisão,Revisora de Qualidade,✅,inline,./agents/renata-revisao.agent.md

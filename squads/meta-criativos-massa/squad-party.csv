@@ -1,0 +1,7 @@
+id,name,title,icon,execution,path
+bruno-brief,Bruno Brief,Analista de Produto & Estrategista,🎯,inline,./agents/bruno-brief.agent.md
+hugo-hook,Hugo Hook,Gerador de Hooks & Big Ideas,🪝,inline,./agents/hugo-hook.agent.md
+clara-criativo,Clara Criativo,Diretora de Arte & Prompt Engineer,🎨,inline,./agents/clara-criativo.agent.md
+nano-executor,Nano Executor,Gerador de Imagens NanoBanana,🖼️,inline,./agents/nano-executor.agent.md
+vera-variacao,Vera Variação,Copy Specialist para Meta Ads,✏️,inline,./agents/vera-variacao.agent.md
+rita-revisao,Rita Revisão,Revisora de Qualidade de Criativos,🔍,inline,./agents/rita-revisao.agent.md

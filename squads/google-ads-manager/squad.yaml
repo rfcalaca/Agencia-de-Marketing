@@ -1,0 +1,33 @@
+name: Google Ads Manager
+code: google-ads-manager
+description: Gestor de tráfego para campanhas Google Ads — analisa performance, gera relatórios (dashboard + Telegram) e executa comandos diretos (ativar, pausar, ajustar orçamento, keywords).
+icon: 📊
+version: "1.0.0"
+mode: alta-performance
+language: pt-BR
+
+skills:
+  - telegram-notify
+  - web_search
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/google-ads-benchmarks.md
+  - pipeline/data/kpis-framework.md
+  - pipeline/data/command-reference.md
+  - pipeline/data/accounts-config.md
+  - pipeline/data/quality-criteria.md
+
+pipeline:
+  steps:
+    - step-01-fetch-data
+    - step-02-checkpoint-contas
+    - step-03-analyze-report
+    - step-04-checkpoint-aprovacao
+    - step-05-send-telegram
+    - step-06-checkpoint-comando
+    - step-07-execute-command
+    - step-08-confirm-command
+
+dependencies:
+  setup: pip install google-ads google-auth-oauthlib

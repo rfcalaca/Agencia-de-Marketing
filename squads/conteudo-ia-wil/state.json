@@ -1,0 +1,167 @@
+{
+  "squad": "conteudo-ia-wil",
+  "status": "stopped",
+  "step": 12,
+  "agents": [
+    {
+      "id": "estrategista",
+      "name": "Estrategista",
+      "icon": "🗺️",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 1,
+        "row": 1
+      }
+    },
+    {
+      "id": "pesquisador",
+      "name": "Pesquisador",
+      "icon": "🔍",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 2,
+        "row": 1
+      }
+    },
+    {
+      "id": "hookwriter",
+      "name": "Hook Writer",
+      "icon": "✍️",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 3,
+        "row": 1
+      }
+    },
+    {
+      "id": "redator-instagram",
+      "name": "Redator Instagram",
+      "icon": "📝",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 1,
+        "row": 2
+      }
+    },
+    {
+      "id": "designer-carrossel",
+      "name": "Designer de Carrossel",
+      "icon": "🎨",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 2,
+        "row": 2
+      },
+      "lastOutput": "10 slides IG + YT-CTA renderizados. Videos gerados."
+    },
+    {
+      "id": "video-composer",
+      "name": "Video Composer",
+      "icon": "🎬",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 3,
+        "row": 2
+      },
+      "lastOutput": "reel-instagram.mp4 (476KB) + short-youtube.mp4 (479KB)"
+    },
+    {
+      "id": "revisor",
+      "name": "Revisor",
+      "icon": "✅",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 1,
+        "row": 3
+      }
+    },
+    {
+      "id": "publicador-instagram",
+      "name": "Publicador Multicanal",
+      "icon": "📤",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 2,
+        "row": 3
+      }
+    }
+  ],
+  "handoff": {
+    "from": "redator-instagram",
+    "to": "designer-carrossel",
+    "message": "Carrossel com 10 slides + CTA YT + caption escrito — passando para Designer",
+    "completedAt": "2026-05-02T01:50:00Z"
+  },
+  "startedAt": "2026-05-02T01:02:33Z",
+  "updatedAt": "2026-05-02T04:21:47.415Z",
+  "log": [
+    {
+      "ts": "2026-05-02T01:02:33Z",
+      "agent": "system",
+      "msg": "🚀 Squad conteudo-ia-wil iniciado"
+    },
+    {
+      "ts": "2026-05-02T01:43:30Z",
+      "agent": "redator-instagram",
+      "msg": "Produzindo slides do carrossel..."
+    },
+    {
+      "ts": "2026-05-02T01:50:00Z",
+      "agent": "redator-instagram",
+      "msg": "✓ Carrossel concluído — 10 slides + CTA YT + caption"
+    },
+    {
+      "ts": "2026-05-02T01:50:05Z",
+      "agent": "designer-carrossel",
+      "msg": "Gerando HTML/CSS dos slides..."
+    },
+    {
+      "ts": "2026-05-01T22:53:00-03:00",
+      "agent": "designer-carrossel",
+      "msg": "✅ 10 slides IG + YT-CTA PNG renderizados"
+    },
+    {
+      "ts": "2026-05-01T22:53:00-03:00",
+      "agent": "video-composer",
+      "msg": "✅ reel-instagram.mp4 + short-youtube.mp4 gerados"
+    },
+    {
+      "ts": "2026-05-01T22:53:00-03:00",
+      "agent": "revisor-qualidade",
+      "msg": "🔍 Iniciando revisão de qualidade..."
+    },
+    {
+      "ts": "2026-05-01T22:54:00-03:00",
+      "agent": "revisor-qualidade",
+      "msg": "✅ Revisão concluída — Score 10/10. Aprovado."
+    },
+    {
+      "ts": "2026-05-01T22:54:00-03:00",
+      "agent": "pipeline",
+      "msg": "⏸ Checkpoint 4: Aguardando aprovação final do Wil"
+    },
+    {
+      "ts": "2026-05-02T02:00:06-03:00",
+      "agent": "checkpoint",
+      "msg": "✅ Aprovação final: publicar Instagram + TikTok carrossel + YouTube Short"
+    },
+    {
+      "ts": "2026-05-02T02:00:06-03:00",
+      "agent": "publicador-multicanal",
+      "msg": "🚀 Iniciando publicação multicanal..."
+    },
+    {
+      "ts": "2026-05-02T04:21:47.415Z",
+      "agent": "system",
+      "msg": "⛔ Run encerrada"
+    }
+  ]
+}

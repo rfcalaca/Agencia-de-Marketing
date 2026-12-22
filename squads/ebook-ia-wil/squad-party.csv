@@ -1,0 +1,7 @@
+path,id,displayName,icon,execution
+./agents/curador.agent.md,curador,Curador de Fonte,📥,inline
+./agents/pesquisador.agent.md,pesquisador,Pesquisador,🔍,subagent
+./agents/arquiteto.agent.md,arquiteto,Arquiteto de Ebook,📐,inline
+./agents/redator.agent.md,redator,Redator de Ebook,✍️,inline
+./agents/designer-html.agent.md,designer-html,Designer HTML,🎨,inline
+./agents/revisor.agent.md,revisor,Revisor de Qualidade,🔎,inline

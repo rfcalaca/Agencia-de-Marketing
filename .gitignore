@@ -1,0 +1,80 @@
+_opensquad/_memory/upload-post-api-key.txt
+_opensquad/_memory/company.md
+_opensquad/_memory/preferences.md
+squads/*/_memory/memories.md
+node_modules
+dist
+.env
+.env.mcp.local
+.DS_Store
+**/node_modules
+**/.DS_Store
+_opensquad/_browser_profile/
+
+# Browser profiles (sessões de login — privadas)
+.chrome-headless-profile
+**/.chrome-headless-profile/
+.playwright-mcp
+
+# Outputs gerados pelos squads (conteúdo pessoal)
+pipeline/output/
+squads/*/output/
+squads/*/pipeline/output/
+
+# Investigações de perfis (dados pessoais de análise)
+squads/*/_investigations/
+
+# Slides e imagens geradas
+*.png
+slide-*.png
+slide-preview-*.png
+
+# Vídeos (binários pesados, conteúdo gerado)
+*.mp4
+*.mov
+*.avi
+*.webm
+*.mkv
+
+# Assets de mídia pesados nos squads (arquivos binários grandes, conteúdo pessoal)
+squads/video-wil/pipeline/assets/
+squads/*/pipeline/assets/
+
+# Conteúdo gerado pelos squads (roteiros, cenas, revisões — dados de produção pessoal)
+squads/*/pipeline/data/roteiro.md
+squads/*/pipeline/data/cenas.json
+squads/*/pipeline/data/review-*.md
+
+# Áudio gerado
+*.mp3
+*.wav
+*.aac
+
+dashboard-static/index.html
+dashboard-static/index.json
+
+# Dashboard — execução de squads (voláteis)
+_opensquad/queue/active-runs.json
+_opensquad/queue/logs/*.log
+_opensquad/queue/logs/*.prompt.txt
+_opensquad/queue/pending-questions/
+_opensquad/queue/answers/
+
+# Imagens geradas (jpeg)
+*.jpeg
+*.jpg
+
+# Duplicatas iCloud (ex: "SKILL 2.md")
+*[0-9].md
+
+# Ambientes virtuais Python
+.venv
+**/.venv/
+
+# Dashboard-static — cópias de runtime (estado volátil)
+dashboard-static/_opensquad/
+dashboard-static/squads/
+
+# Segredos / locais (nunca versionar)
+.mcp.json
+.claude/settings.local.json

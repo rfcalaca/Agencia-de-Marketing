@@ -1,0 +1,282 @@
+Galera, agora o Cloud Code tem um novo recurso chamado Ultra Plan.
+Ele é um planejamento, um modo planejamento, como a gente já tem no Cloud Code,
+só que ele eleva as coisas para o próximo nível.
+É um planejamento muito mais detalhado com uma outra interface
+que vai servir para a gente planejar coisas mais complexas.
+Eu vou te mostrar exatamente como a funcionalidade funciona,
+como tu pode executar ela aí, dando aqui alguns exemplos reais para tu entender melhor
+o Ultra Plan, beleza?
+Então fica comigo até o final do vídeo que vai valer muito a pena.
+Para quem não conhece, sou o Mateus Batiste, programador há mais de dez anos.
+E hoje vem me aventurando aqui no mundo da EA,
+trazendo só as melhores tecnologias para vocês.
+Se curtiu a ideia, se curtiu a didática, não esquece de deixar o like,
+também se inscreve para receber vídeos todos os dias,
+às vezes até mais que um como esse daqui de hoje.
+Então, galera, bora lá.
+Vamos lá, sem mais delongas, entender o Ultra Plan.
+Chega aí.
+Fiz aqui um mapa mental rapidão,
+só para a gente poder contextualizar todo mundo, tá?
+Então, a gente já tem a funcionalidade de planejamento local.
+Isso é sabido, né?
+Todo mundo tem acesso a essa etapa de plan.
+Eu recomendo fazer isso quando a gente está começando os projetos.
+Só que é uma diferença bem clara entre o Ultra Plan e o Plan.
+Então, olha só, galera, o planejamento local que a gente já tinha no Cloud Code,
+ele é via terminal, ele é um pouco mais rápido que o Ultra Plan,
+e ele é simplificado nos detalhes.
+A gente vê que o Cloud está planejando,
+entende o que a gente quer fazer, o que ele quer executar,
+e a gente aprova, né?
+Já o Ultra Plan é via Cloud.
+Quando a gente acessa ele,
+a gente vai abrir uma nova aba no navegador
+e ele vai levar a gente para outra área
+que vai ter muito mais informação e vai ser muito mais detalhado.
+Ou seja, para funcionalidades mais críticas,
+é melhor que o Ultra Plan seja ativado, tá?
+Mas, como volto aqui, os dois podem se complementar, né?
+A gente pode estar alternando entre um e outro
+para poder extrair a máxima economia de tokens
+e também as melhores funcionalidades do Cloud Code.
+Bom, como eu falei ali antes,
+o review é no browser, ou seja,
+a gente vai estar sendo levado para o navegador
+para poder analisar todas as alterações
+ou os planejamentos que ele quer implementar.
+A gente pode fazer comentários online,
+a gente pode reagir às ações que ele colocou ali com emoji,
+ele tem ali uma Outline no lateral para navegar,
+então tem muito mais abas, muitas informações que a gente pode ler,
+a gente pode pedir revisões ilimitadas,
+fomos interando, vendo outras revisões
+até a gente aprovar um plano ideal.
+E a parte de execução, né?
+Então, depois que a gente aprova,
+a gente vai poder escolher se ele vai gerar
+um novo perrequest no GitHub
+ou se ele vai pegar esse plano,
+mandar lá para o local, para o nosso terminal,
+ou se a gente cancela e salva no arquivo esse planejamento
+para não perder depois de revisitar se a gente quiser.
+Então, a gente tem essas três opções
+basicamente depois de terminar um planejamento,
+um ultra planejamento, tá?
+Aqui eu separei uma área também
+para a gente ver quando a gente vai utilizar
+e quando a gente não vai,
+porque é interessante entender,
+ele não é aquela bala de prata,
+não vai servir para tudo, tá?
+Então, eu acredito nesse aqui é mais teste, né, galera,
+que a gente tem que utilizar quando é uma mudança maior
+que vai alterar mais cinco arquivos,
+quando a gente vai fazer uma migração
+de um banco X para o banco Y,
+ou vai trocar um framework,
+uma feature nova que envolva várias partes de sistema,
+como autenticação, banco de dados e API,
+uma grande refatoração,
+uma mudança muito grande regra de negócio no sistema.
+E, claro, como eu falei no começo,
+se dá medo, usa a ultra planejamento
+que vai garantir que a funcionalidade seja feita com precisão, tá?
+Talvez você vai entender exatamente
+o que o Claudio quer fazer para executar o que está com medo.
+Não precisa quando, bug fique simples, né?
+Alteraçãozinha de CSS, adicionar um campo,
+uma terefinha de colocar mais um campo na tabela,
+uma feature de Light Dark Mode, essas coisas não é precisar.
+Então, é realmente quando você precisa colocar algo grande no sistema,
+você vai ativar o ultra planejamento.
+Requisitos para rodar.
+Claudio atualizado, uma conta Cloud no web,
+então vai ter que estar logado no Cloud Code, no teu navegador.
+Repositor no GitHub,
+então o projeto tem que ter versionamento,
+faz parte da sequência lógica do uso do ultra planejamento
+e plano Pro ou Max, tá?
+Flux, para a gente rodar isso,
+barra o ultra planejamento terminal,
+o Cloud vai fazer o planejamento,
+vamos ser enviados para o browser
+e aí vai ter aquelas etapas de execução
+que eu expliquei ali antes, Cloud ou local, beleza?
+Bora lá então, vamos ver na prática?
+Só antes não se esquece,
+se você quer aprender mais sobre o terplane,
+mais sobre o Cloud Code,
+quer dominar essas ferramentas,
+conheça a formação WebCoding,
+vai estar aqui no comentário fixado,
+é o meu treinamento completo de programação assistida com EA,
+tem mais de 30 horas de duração
+e eu estou atualizando semanalmente
+com novas aulas e cursos, beleza?
+A gente tem ali o roadmap bem completo
+para o futuro desse treinamento.
+Além disso, acesso vitalício
+e grupo VIP de alunos no WhatsApp, beleza?
+Bom, bora lá então, né?
+O que eu tenho aqui?
+O projetinho aberto, tá?
+Esse projeto já tem todos os requisitos que precisa,
+ele está no GitHub, tá?
+E aqui o que acontece?
+Eu vou fazer o uso do ultra planejamento.
+Então, o Cloud Code já está aberto,
+a gente digita ultra planejamento.
+E aqui, galera, a gente precisa colocar o prompt,
+o que a gente quer planejar com o ultra planejamento.
+Então, eu vou colocar o seguinte,
+adicionar um sistema de gamificação com o badge,
+páginas de conquistas e verificação automática.
+É isso que eu quero planejar aqui no meu projeto,
+uma tarefa grande, vai envolver criação de tabela,
+mudar as regras de negócio,
+implementar isso ao sistema atual.
+Então, eu dou um enter e ele vai falar,
+ah, rodar ultra planejamento no Cloud?
+Sim.
+E isso vai fazer com que ele me dê um link
+para que eu acesse esse planejamento lá no navegador.
+Então, olha só, a gente vai clicar nesse link
+e a gente é levado aqui para essa tela,
+que é uma tela muito diferente do terminal, né?
+E eu tenho aqui uma forma de ver toda a parte de planejamento.
+É uma sessão entre o meu terminal do Cloud Code
+e a versão web,
+para que a gente planeje de forma mais milimétrica,
+vamos dizer assim, esse novo recurso.
+E isso vai me dar todas as informações possíveis
+para poder entender se é válido, se não é.
+E aí eu escolho, se eu quero refatorar o plano
+ou seguir implementar e trazer isso
+lá para o meu terminal de novo,
+para que essa funcionalidade possa ser colocada no projeto.
+Então, temos aqui, galera, a conclusão do planejamento
+e ele vai me destacar, né?
+Várias vertentes, vamos dizer assim,
+essa nova funcionalidade.
+Então, já colocou o nome do projeto,
+porque ele tem o contexto, que é o PENSAI.
+É uma app que ativa ali de pensamentos,
+que a pessoa cadastra um pensamento
+e as outras pessoas podem comentar depois, né?
+Com o seu seu Twitter.
+E aí ele deu uma visão geral
+do que tem que ser colocado em questão de API, né?
+Aqui depois, o banco de dados, como falei, que até alteração.
+As definições das badges,
+verificação automática,
+para poder entender se o usuário ganhou uma badge,
+página de conquistas,
+atualização da navegação.
+Então, é um planejamento ultra detalhado.
+E aqui nessa visão, galera,
+a gente pode minimizar aqui
+e continuar a conversa com eles, se a gente quiser, né?
+Até estávamos bugados agora, não está mais.
+Tem que ir a badge no perfil,
+página de desafio.
+E aí, beleza, né?
+Agora, eu tenho que interagir com isso aqui.
+Eu posso editar.
+Então, eu posso simplesmente chegar aqui
+e colocar uma nova informação.
+Por exemplo, a conquistas.
+Está assim, o usuário.
+Pronto, eu quero que o RL senso dessa forma aqui.
+Já vai estar modificado.
+Eu posso reagir com um emoji.
+Como eu disse ali.
+Isso vai ser levado em consideração para a análise da IA, tá?
+E eu posso também falar para ele
+o que eu vou fazer, o que eu quero fazer em vez disso.
+Então, eu vou colocar aqui o plano editado,
+que tem um comentário, né?
+Deixa eu achar alguma coisa aqui para melhorar ainda mais a visualização.
+Eu vou fazer um comentário aqui,
+que eu quero um link na nave bar
+que leva à página de conquistas, tá?
+Então, eu vou comentar.
+E eu vou mandar o plano editado para ele.
+Então, ele dá um aviso que tudo que eu escrevi
+pode não ser levado em consideração, né?
+Porque vai que não cabe no planejamento.
+Então, a gente vai enviar.
+E ele vai refazer o plano.
+Então, agora, é uma interação do Ultra Plan
+para poder chegar na versão final.
+Então, ele viu que eu mandei os dois comentários em lá,
+ele está atualizando com o link na nave bar.
+Aí, agora, esse é o plano revisado.
+Aí, vamos dizer que é o final.
+E eu vou aprovar, tá?
+Eu posso aprovar e pedir para ele programar.
+Ou eu posso aprovar e voltar para o terminal, tá?
+Então, eu vou voltar para o terminal aqui nesse caso.
+Ó, então, ele voltou o plano para cá.
+E agora, eu posso escolher.
+Implementar aqui ou começar uma nova sessão?
+Qual que é a diferença?
+Começar uma nova sessão vai limpar o contexto e tal,
+vai ficar mais limpo, mas como não tem nada aqui,
+eu posso implementar desse jeito na conversa atual.
+Ele vai jogar o plano aqui do Ultra Plan
+e ele vai iniciar a implementação do novo recurso baseado
+no que a gente viu ali no Cloud e no que a gente definiu.
+Então, a gente tem um plano ultra detalhado,
+como o nome já diz.
+E também, a gente pode interagir de forma muito mais fácil,
+muito mais visual do que um terminal.
+Então, é bem interessante também
+aquela interface, o app que a gente ganha.
+Então, vejam aqui, galera, ele pegou o plano mesmo,
+detalhou tudo em funcionalidades, uma lista de tarefas,
+e ele vai implementar todos os detalhes.
+Ele vai pedir aqui algumas confirmações
+para poder prosseguir.
+E a gente vai ter pronta a funcionalidade de badges
+do nosso projeto aqui após a aprovação do Ultra Plan.
+Então, olha só, galera.
+Ele pegou, implementou, precisava e pronto.
+Assim, fechou, terminou o ciclo do Ultra Plan.
+Antes de fechar aqui o vídeo das minhas considerações,
+queria comentar com vocês também, aqui,
+meio que morrem a parte da session web,
+fica por aqui, um outro Ultra Plan iniciaria a outra.
+E o último adendo, não se esqueçam de baixar
+o nosso Guia de Engenharia de Prompets,
+fica um material para entender
+como planejar melhor os seus prompets,
+e isso vai ajudar a economizar tokens,
+criar projetos melhores, funcionalidades mais assertivas.
+Vou ficar brigando ali com o Cloud para extrair o recurso dele.
+Baixe-se guia, está na descrição aqui desse vídeo.
+Beleza? Bom, galera, o que eu acho do Ultra Plan?
+É um recurso interessante, tá?
+Eu acho que eu preciso testar ele mais também,
+é algo que saiu recente,
+se não me diga, foi ontem que lançaram o recurso, tá?
+Vejo resultados bons por causa do detalhamento extra,
+principalmente para quem não vem do background técnico
+para entender melhor o que o Cloud está querendo fazer, tá?
+Só que a gente tem que ver se o Cloud, em si,
+já não resolveria o problema, não precisaria.
+A gente ir para um outro lugar verificar algo
+que ali no terminal a gente teria a resposta.
+Então, eu acredito que a minha opinião total sobre o recurso
+vai vir com mais testes, vou testar,
+vou tentar aplicar num projeto que eu trago aqui para o canal,
+e também aguardo a tua opinião,
+para poder ver, debater as ideias,
+entender se realmente vale não utilizar o Ultra Plan.
+Comenta aí então, deixa a tua opinião,
+para a gente poder trocar essa ideia.
+Se não é inscrito no canal, se inscreva,
+deixa o like e também confira a formação VibeCode,
+que é um treinamento completo de programação assistida por IA VibeCode.
+E é isso, vou ficando por aqui e te espero no próximo vídeo.
+Valeu!

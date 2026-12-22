@@ -1,0 +1,59 @@
+name: "WebDesigner"
+code: webdesigner
+description: "Squad de criação de landing pages de alta conversão para clientes da agência. Cobre brief de UX, copy de conversão, design no Google Stitch e desenvolvimento no Firebase Studio."
+icon: 🏗️
+version: "1.0.0"
+mode: alta-performance
+
+investigation:
+  enriched: true
+  profiles_analyzed: 1
+  date: 2026-04-27
+  dir: squads/webdesigner/_investigations
+
+skills:
+  - web_search
+  - web_fetch
+  - image-creator
+  - image-generator
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+
+agents:
+  - id: bruno-brief
+    name: "Bruno Brief"
+    title: "UX Researcher & Strategist"
+    icon: 🔍
+    file: agents/bruno-brief.agent.md
+
+  - id: clara-conversao
+    name: "Clara Conversão"
+    title: "Landing Page Copywriter"
+    icon: ✏️
+    file: agents/clara-conversao.agent.md
+
+  - id: davi-design
+    name: "Davi Design"
+    title: "UI/UX Designer (Google Stitch)"
+    icon: 🎨
+    file: agents/davi-design.agent.md
+
+  - id: fabio-firebase
+    name: "Fábio Firebase"
+    title: "Frontend Developer (Firebase Studio)"
+    icon: 💻
+    file: agents/fabio-firebase.agent.md
+
+  - id: renata-revisao
+    name: "Renata Revisão"
+    title: "Quality Reviewer"
+    icon: 🔎
+    file: agents/renata-revisao.agent.md
+
+pipeline:
+  file: pipeline/pipeline.yaml

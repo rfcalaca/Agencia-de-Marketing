@@ -1,0 +1,101 @@
+{
+  "squad": "videos-animados-2",
+  "status": "stopped",
+  "step": {
+    "current": 4,
+    "total": 12,
+    "label": "checkpoint-skill"
+  },
+  "agents": [
+    {
+      "id": "vitor-visao",
+      "name": "Vitor Visão",
+      "icon": "🎬",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 1,
+        "row": 1
+      }
+    },
+    {
+      "id": "iago-imagem",
+      "name": "Iago Imagem",
+      "icon": "🖼️",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 2,
+        "row": 1
+      }
+    },
+    {
+      "id": "bruno-browser",
+      "name": "Bruno Browser",
+      "icon": "🤖",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 3,
+        "row": 1
+      }
+    },
+    {
+      "id": "sara-session",
+      "name": "Sara Session",
+      "icon": "📋",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 1,
+        "row": 2
+      }
+    },
+    {
+      "id": "renata-revisao",
+      "name": "Renata Revisão",
+      "icon": "✅",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 2,
+        "row": 2
+      }
+    }
+  ],
+  "handoff": {
+    "from": "iago-imagem",
+    "to": "vitor-visao",
+    "message": "4 frames gerados (ref-01 a ref-04) — prontos para animação",
+    "completedAt": "2026-05-03T21:08:00Z"
+  },
+  "startedAt": "2026-05-03T20:51:43Z",
+  "updatedAt": "2026-05-05T14:47:22.866Z",
+  "log": [
+    {
+      "ts": "2026-05-03T20:51:43Z",
+      "agent": "system",
+      "msg": "Iniciando: Configuração do Lote"
+    },
+    {
+      "ts": "2026-05-03T20:55:00Z",
+      "agent": "iago-imagem",
+      "msg": "Trabalhando em background — gerando 4 frames no NanoBanana 2..."
+    },
+    {
+      "ts": "2026-05-03T21:08:00Z",
+      "agent": "iago-imagem",
+      "msg": "✓ 4 imagens geradas (ref-01 a ref-04, 6-8MB cada)"
+    },
+    {
+      "ts": "2026-05-03T21:08:00Z",
+      "agent": "system",
+      "msg": "⏸ Aguardando seleção de skill"
+    },
+    {
+      "ts": "2026-05-05T14:47:22.867Z",
+      "agent": "system",
+      "msg": "⛔ Run interrompida pelo usuário"
+    }
+  ]
+}

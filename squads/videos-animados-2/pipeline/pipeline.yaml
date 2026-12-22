@@ -1,0 +1,57 @@
+name: "Pipeline — Vídeos Animados 2.0"
+version: "1.0.0"
+squad: videos-animados-2
+
+steps:
+  - id: step-01-checkpoint-config
+    file: steps/step-01-checkpoint-config.md
+    type: checkpoint
+
+  - id: step-02-checkpoint-modo-imagem
+    file: steps/step-02-checkpoint-modo-imagem.md
+    type: checkpoint
+
+  - id: step-03-iago-imagem
+    file: steps/step-03-iago-imagem.md
+    agent: iago-imagem
+    execution: subagent
+    condition: "image_mode in ['api', 'nanoBanana']"
+
+  - id: step-04-checkpoint-skill
+    file: steps/step-04-checkpoint-skill.md
+    type: checkpoint
+
+  - id: step-05-vitor-visao
+    file: steps/step-05-vitor-visao.md
+    agent: vitor-visao
+    execution: inline
+
+  - id: step-06-checkpoint-prompts
+    file: steps/step-06-checkpoint-prompts.md
+    type: checkpoint
+
+  - id: step-07-sara-session-init
+    file: steps/step-07-sara-session-init.md
+    agent: sara-session
+    execution: inline
+
+  - id: step-08-bruno-browser
+    file: steps/step-08-bruno-browser.md
+    agent: bruno-browser
+    execution: inline
+
+  - id: step-09-renata-revisao
+    file: steps/step-09-renata-revisao.md
+    agent: renata-revisao
+    execution: inline
+
+  - id: step-10-checkpoint-final
+    file: steps/step-10-checkpoint-final.md
+    type: checkpoint
+
+checkpoints:
+  - step-01-checkpoint-config
+  - step-02-checkpoint-modo-imagem
+  - step-04-checkpoint-skill
+  - step-06-checkpoint-prompts
+  - step-10-checkpoint-final

@@ -1,0 +1,9 @@
+id,name,title,icon,execution,description
+roteirista-dark,Roteirista Dark,Roteirista de Mistérios,🖊️,subagent,Pesquisa e roteiriza vídeos dark mystery com estrutura narrativa cinematográfica
+gerador-cenas,Gerador de Cenas,Estruturador de Cenas,🎞️,subagent,Converte o roteiro aprovado em estrutura JSON com metadados completos por cena
+narrador-tts,Narrador TTS,Narrador com Kokoro TTS,🎙️,subagent,Gera áudio de narração para cada cena usando Kokoro TTS localmente na GPU
+gerador-imagens-flux,Gerador de Imagens FLUX,Gerador de Imagens Local,🖼️,subagent,Gera imagens cinematográficas dark para cada cena via FLUX.1-schnell na GPU
+compositor-video,Compositor de Vídeo,Compositor FFmpeg,🎬,subagent,Monta o vídeo final com FFmpeg: cenas sincronizadas + trilha + efeito fuligem
+revisor-dark,Revisor Dark,Revisor de Qualidade Dark,🔍,subagent,Revisa roteiros dark mystery contra critérios de qualidade narrativa e visual
+gerador-legendas,Gerador de Legendas,Gerador de Legendas SRT,💬,subagent,Gera dark-mystery.srt sincronizado com áudios reais e dark-mystery-subtitled.mp4 com legendas queimadas
+copy-youtube,Copy YouTube,Especialista em SEO YouTube,📋,subagent,Gera título otimizado (3 opções) + descrição SEO + tags + timestamps + thumbnail copy para upload no YouTube

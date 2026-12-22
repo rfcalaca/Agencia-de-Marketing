@@ -1,0 +1,113 @@
+name: ebook-ia-wil
+display_name: "Criação de E-book"
+description: >
+  Squad de produção de ebooks educativos sobre Inteligência Artificial.
+  Aceita múltiplas fontes de referência: URL YouTube (transcreve), PDF, ebook existente,
+  ou texto livre. Se nenhuma referência for passada, sugere temas da pauta.
+  O squad pesquisa, estrutura, escreve e gera HTML/CSS pronto para exportar como PDF.
+  Tom: acessível, inspirador, baseado em experiência real como fundador.
+version: "1.1.0"
+created: "2026-04-03"
+updated: "2026-04-03"
+
+skills: []
+
+output:
+  versioned: true
+  base_dir: pipeline/output
+
+creator:
+  name: Wil
+  type: personal_brand
+  niche: Inteligência Artificial aplicada a negócios
+  platforms:
+    - ebook
+    - pdf
+  tone: acessível e inspirador
+  audience: definido por checkpoint a cada execução
+
+formats:
+  - ebook
+
+pipeline:
+  - step: 1
+    id: checkpoint-fonte
+    name: "Fonte e Tema"
+    type: checkpoint
+    description: >
+      Wil indica a fonte de referência para o ebook (opcional):
+      URL de vídeo YouTube, caminho de arquivo PDF/MD/ebook, ou texto/tema livre.
+      Se não passar nada, o Curador sugere temas da pauta.
+    outputFile: pipeline/data/fonte-input.md
+
+  - step: 2
+    id: curador
+    name: "Curador de Fonte"
+    agent: curador
+    execution: inline
+    description: >
+      Processa a fonte indicada pelo usuário:
+      - YouTube URL → transcreve com yt-dlp + whisper
+      - PDF/arquivo → lê e extrai conteúdo
+      - Texto/tema livre → usa como briefing direto
+      - Sem fonte → sugere 3 temas da pauta para o usuário escolher
+      Gera o briefing do ebook com tema, público, objetivo e material de referência.
+    output: pipeline/data/briefing.md
+
+  - step: 3
+    id: checkpoint-briefing
+    name: "Confirmação do Briefing"
+    type: checkpoint
+    description: "Wil confirma ou ajusta o tema, público-alvo e objetivo antes da pesquisa começar"
+
+  - step: 4
+    id: pesquisador
+    name: "Pesquisador"
+    agent: pesquisador
+    execution: subagent
+    description: "Pesquisa web: dados, exemplos reais, fontes, estatísticas e referências para embasar o ebook"
+    output: pipeline/data/research-brief.md
+
+  - step: 5
+    id: arquiteto
+    name: "Arquiteto de Ebook"
+    agent: arquiteto
+    execution: inline
+    description: "Define a estrutura do ebook: sumário, capítulos, pontos-chave de cada seção"
+    output: pipeline/data/estrutura-ebook.md
+
+  - step: 6
+    id: checkpoint-estrutura
+    name: "Aprovação da Estrutura"
+    type: checkpoint
+    description: "Wil aprova ou ajusta a estrutura (sumário e capítulos) antes da escrita começar"
+
+  - step: 7
+    id: redator
+    name: "Redator de Ebook"
+    agent: redator
+    execution: inline
+    description: "Escreve todos os capítulos do ebook com base na estrutura aprovada e no research brief"
+    output: pipeline/output/ebook-draft.md
+
+  - step: 8
+    id: designer-html
+    name: "Designer HTML"
+    agent: designer-html
+    execution: inline
+    description: "Transforma o ebook em HTML/CSS estilizado, pronto para impressão/exportação como PDF"
+    output: pipeline/output/ebook.html
+
+  - step: 9
+    id: revisor
+    name: "Revisor de Qualidade"
+    agent: revisor
+    execution: inline
+    description: "Revisa o ebook contra critérios de qualidade: consistência, tom, clareza e precisão"
+    output: pipeline/output/review-report.md
+
+  - step: 10
+    id: checkpoint-final
+    name: "Aprovação Final"
+    type: checkpoint
+    description: "Wil revisa o ebook completo e dá sinal verde"

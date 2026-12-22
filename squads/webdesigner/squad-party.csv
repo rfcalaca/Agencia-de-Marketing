@@ -1,0 +1,6 @@
+id,name,title,icon,path,execution
+bruno-brief,Bruno Brief,UX Researcher & Strategist,🔍,./agents/bruno-brief.agent.md,subagent
+clara-conversao,Clara Conversão,Landing Page Copywriter,✏️,./agents/clara-conversao.agent.md,inline
+davi-design,Davi Design,UI/UX Designer (Google Stitch),🎨,./agents/davi-design.agent.md,inline
+fabio-firebase,Fábio Firebase,Frontend Developer (Firebase Studio),💻,./agents/fabio-firebase.agent.md,inline
+renata-revisao,Renata Revisão,Quality Reviewer,🔎,./agents/renata-revisao.agent.md,inline

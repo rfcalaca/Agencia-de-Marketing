@@ -1,0 +1,1204 @@
+1
+00:00:00,240 --> 00:00:05,560
+É, galera, clonaram o cloud code. Agora
+
+2
+00:00:02,919 --> 00:00:07,919
+temos uma versão open source chamada
+
+3
+00:00:05,560 --> 00:00:09,599
+claw code. Que que o criador fez? Ele
+
+4
+00:00:07,919 --> 00:00:12,599
+basicamente reescreveu todo o código de
+
+5
+00:00:09,599 --> 00:00:15,599
+Typecript para Rust. E isso fez com que
+
+6
+00:00:12,599 --> 00:00:19,080
+ele não caísse numa lei que não permite
+
+7
+00:00:15,599 --> 00:00:21,519
+projetos idênticos, né, ou copiados
+
+8
+00:00:19,080 --> 00:00:22,119
+existirem. Já os outros mirrors, né, os
+
+9
+00:00:21,519 --> 00:00:25,519
+outros [limpando a garganta] projetos
+
+10
+00:00:22,119 --> 00:00:28,160
+que eram clones fiéis do Cloud Code, já
+
+11
+00:00:25,519 --> 00:00:30,279
+foram derrubados ali pela Antropic no
+
+12
+00:00:28,160 --> 00:00:31,960
+GitHub. Nesse vídeo aqui eu vou te
+
+13
+00:00:30,279 --> 00:00:33,840
+explicar tudo sobre essa história e em
+
+14
+00:00:31,960 --> 00:00:36,000
+que pé está o clock code que tá
+
+15
+00:00:33,840 --> 00:00:38,040
+evoluindo bastante. Para quem não me
+
+16
+00:00:36,000 --> 00:00:39,760
+conhece, sou Mateus Batista, programador
+
+17
+00:00:38,040 --> 00:00:41,680
+e hoje me aventurando aí no mundo da Iá,
+
+18
+00:00:39,760 --> 00:00:43,680
+trazendo só o que presta, o que
+
+19
+00:00:41,680 --> 00:00:45,520
+interessa para vocês nesse canal. Se tu
+
+20
+00:00:43,680 --> 00:00:47,079
+curtiu a ideia, deixa um like aí e
+
+21
+00:00:45,520 --> 00:00:49,239
+também se inscreva se não é inscrito
+
+22
+00:00:47,079 --> 00:00:51,360
+para receber vídeos todos os dias. Agora
+
+23
+00:00:49,239 --> 00:00:53,079
+sim, bora lá entender mais sobre o clock
+
+24
+00:00:51,360 --> 00:00:54,199
+code. Bom, galera, fiz aqui um
+
+25
+00:00:53,079 --> 00:00:55,440
+infográfico aqui pra gente poder
+
+26
+00:00:54,199 --> 00:00:57,719
+entender melhor como é que tá a
+
+27
+00:00:55,440 --> 00:01:01,239
+situação, tá? O clock já tem até logo,
+
+28
+00:00:57,719 --> 00:01:03,480
+né? Um logo aqui meio xinfrm, mas já tão
+
+29
+00:01:01,239 --> 00:01:06,000
+ali criando território, que é bem
+
+30
+00:01:03,480 --> 00:01:09,159
+interessante. Repositório deles tá aqui,
+
+31
+00:01:06,000 --> 00:01:12,200
+ó, com quase 100.000 stars. Foi muito
+
+32
+00:01:09,159 --> 00:01:13,880
+rápida a ascensão. Segundo eles ali é o
+
+33
+00:01:12,200 --> 00:01:16,880
+repositório mais rápido na história do
+
+34
+00:01:13,880 --> 00:01:19,759
+GitHub a passar 50.000 stars. Beleza? Tá
+
+35
+00:01:16,880 --> 00:01:22,079
+quase passando. É, opa, já passou o
+
+36
+00:01:19,759 --> 00:01:25,079
+cloud Code, tá? Então, bem legal. Você
+
+37
+00:01:22,079 --> 00:01:28,079
+pode conferir ali como está, tá? A
+
+38
+00:01:25,079 --> 00:01:30,439
+história é a seguinte. Ontem, no dia 31,
+
+39
+00:01:28,079 --> 00:01:31,920
+vazou o código do Cloud Code. Eu
+
+40
+00:01:30,439 --> 00:01:34,320
+expliquei isso num vídeo. Vou deixar o
+
+41
+00:01:31,920 --> 00:01:36,560
+izinho aqui para vocês verem toda a
+
+42
+00:01:34,320 --> 00:01:38,079
+história completa e também as features
+
+43
+00:01:36,560 --> 00:01:40,560
+que foram vazadas, né? Esse vídeo eu
+
+44
+00:01:38,079 --> 00:01:43,119
+foco muito nos recursos que vão vir pro
+
+45
+00:01:40,560 --> 00:01:45,000
+cloud code no futuro próximo, tá? Então
+
+46
+00:01:43,119 --> 00:01:47,200
+é bem interessante vocês verem. E
+
+47
+00:01:45,000 --> 00:01:49,320
+vazando esse código, o que aconteceu?
+
+48
+00:01:47,200 --> 00:01:51,479
+Bom, foi um erro bobo. Eles subiram um
+
+49
+00:01:49,320 --> 00:01:53,000
+arquivo que deu acesso ao código fonte,
+
+50
+00:01:51,479 --> 00:01:55,479
+né? Porque até o Cloud Code a gente pode
+
+51
+00:01:53,000 --> 00:01:57,799
+ver aqui, é o repositório deles e tal,
+
+52
+00:01:55,479 --> 00:01:59,280
+mas isso aqui é como se fosse uma casca.
+
+53
+00:01:57,799 --> 00:02:01,640
+Tu pode usar isso aqui para instalar ele
+
+54
+00:01:59,280 --> 00:02:04,960
+no teu PC e isso aqui se comunica com o
+
+55
+00:02:01,640 --> 00:02:06,000
+código final. E aí acabaram subindo uma
+
+56
+00:02:04,960 --> 00:02:09,319
+versão, vamos dizer assim, do código
+
+57
+00:02:06,000 --> 00:02:11,120
+final que dava acesso ao código original
+
+58
+00:02:09,319 --> 00:02:14,239
+total onde ele estava. As pessoas
+
+59
+00:02:11,120 --> 00:02:17,280
+copiaram e fizeram clones, né? E também
+
+60
+00:02:14,239 --> 00:02:19,280
+nasceu o cloud code. Bom, Antropic
+
+61
+00:02:17,280 --> 00:02:22,360
+tentou derrubar esses mirrors, né, essas
+
+62
+00:02:19,280 --> 00:02:24,319
+cópias via DMCA. E o GitHub conseguiu
+
+63
+00:02:22,360 --> 00:02:26,120
+remover todas elas que tinham Typescript
+
+64
+00:02:24,319 --> 00:02:28,400
+original, que é a linguagem, vamos dizer
+
+65
+00:02:26,120 --> 00:02:30,400
+assim, usada para criar o cloud code. Só
+
+66
+00:02:28,400 --> 00:02:33,000
+que esse cara aí, o cla code, o criador
+
+67
+00:02:30,400 --> 00:02:35,879
+do cloud code, ele fez um write, ele
+
+68
+00:02:33,000 --> 00:02:37,840
+reescreveu tudo com Python e Rust. Agora
+
+69
+00:02:35,879 --> 00:02:39,519
+tá virando só Rust, né? Inicialmente
+
+70
+00:02:37,840 --> 00:02:41,920
+tinha mais Python e nenhuma linha
+
+71
+00:02:39,519 --> 00:02:44,000
+copiada. Só que obviamente ele não fez
+
+72
+00:02:41,920 --> 00:02:46,200
+isso na mão, né? Ele fez isso com IA.
+
+73
+00:02:44,000 --> 00:02:49,080
+Então, por isso que a zona cisenta está
+
+74
+00:02:46,200 --> 00:02:52,519
+em alerta, né? Bom, ele basicamente
+
+75
+00:02:49,080 --> 00:02:55,239
+copiou, né? ou reescreveu 512.000 linhas
+
+76
+00:02:52,519 --> 00:02:57,840
+TypeScript, mais de 1900 arquivos e
+
+77
+00:02:55,239 --> 00:03:00,319
+essas features novas secretas. Nome do
+
+78
+00:02:57,840 --> 00:03:02,280
+cara é Siget Jean. Ele é um dev coreano,
+
+79
+00:03:00,319 --> 00:03:05,480
+tá? Ele também é conhecido por já ter
+
+80
+00:03:02,280 --> 00:03:06,879
+utilizado 25 bilhões de tokens em LLM.
+
+81
+00:03:05,480 --> 00:03:07,987
+Ele simplesmente acordou 4 horas da
+
+82
+00:03:06,879 --> 00:03:08,840
+manhã, né, e reescreveu
+
+83
+00:03:07,987 --> 00:03:11,200
+[limpando a garganta] ali o código
+
+84
+00:03:08,840 --> 00:03:12,879
+tomando um belo no cafezinho. Em 2 horas
+
+85
+00:03:11,200 --> 00:03:15,040
+o repositório atingiu mais de 50.000
+
+86
+00:03:12,879 --> 00:03:17,159
+Stars. Bom, algumas funcionalidades que
+
+87
+00:03:15,040 --> 00:03:18,480
+eu falei ontem que são interessantes,
+
+88
+00:03:17,159 --> 00:03:21,599
+agora vai ter uma espécie de agente
+
+89
+00:03:18,480 --> 00:03:23,920
+autônomo chamado Kairos, um tamagos ali
+
+90
+00:03:21,599 --> 00:03:25,879
+te acompanhando enquanto programa que
+
+91
+00:03:23,920 --> 00:03:28,640
+estão chamando de Burry e também o
+
+92
+00:03:25,879 --> 00:03:31,480
+undercover mode, que vai ser Antropic
+
+93
+00:03:28,640 --> 00:03:34,040
+utilizando a sua IA para contribuir em
+
+94
+00:03:31,480 --> 00:03:35,879
+repositórios open source anonimamente.
+
+95
+00:03:34,040 --> 00:03:39,159
+Além disso, alguns modelos foram
+
+96
+00:03:35,879 --> 00:03:41,840
+descobertos, como Sonic 4.6, Opus 4.6,
+
+97
+00:03:39,159 --> 00:03:43,519
+vocês esse NBAT e também o Mitos que eu
+
+98
+00:03:41,840 --> 00:03:45,720
+cobri aqui no canal. Vou deixar o izinho
+
+99
+00:03:43,519 --> 00:03:48,200
+para vocês verem que é um modelo acima
+
+100
+00:03:45,720 --> 00:03:51,000
+do Opus. Bem interessante também esse
+
+101
+00:03:48,200 --> 00:03:52,560
+leak, né? Foram dois leic na verdade. Um
+
+102
+00:03:51,000 --> 00:03:54,760
+do modelo, esse parece ter sido
+
+103
+00:03:52,560 --> 00:03:56,599
+intencional, as pessoes mesmos vazaram,
+
+104
+00:03:54,760 --> 00:03:59,959
+né? Que estão desenvolvendo esse modelo
+
+105
+00:03:56,599 --> 00:04:02,400
+ultra poderoso e o leak do código fonte
+
+106
+00:03:59,959 --> 00:04:05,000
+que aí parece que foi erro deles e
+
+107
+00:04:02,400 --> 00:04:06,840
+resultou em tudo isso. Tá bom, galera?
+
+108
+00:04:05,000 --> 00:04:08,720
+Como é que tá a questão, né? Quando se
+
+109
+00:04:06,840 --> 00:04:11,360
+fala em pirataria, muita gente se
+
+110
+00:04:08,720 --> 00:04:13,280
+posiciona contra, né, contra o produto
+
+111
+00:04:11,360 --> 00:04:15,480
+existir e a favor dele existir. As
+
+112
+00:04:13,280 --> 00:04:18,320
+pessoas se posiciona a favor porque ele
+
+113
+00:04:15,480 --> 00:04:21,000
+é um clean room. Que que é isso?
+
+114
+00:04:18,320 --> 00:04:23,080
+Basicamente, alguém pode ir lá e copiar
+
+115
+00:04:21,000 --> 00:04:25,759
+um projeto. Eu posso copiar um
+
+116
+00:04:23,080 --> 00:04:26,919
+e-commerce como acabum e pronto, né? Eu
+
+117
+00:04:25,759 --> 00:04:28,759
+tenho ali um e-commerce semelhante que
+
+118
+00:04:26,919 --> 00:04:31,720
+tem todas as funcionalidades. Se eu faço
+
+119
+00:04:28,759 --> 00:04:34,479
+isso sem ver o código fonte, que seria o
+
+120
+00:04:31,720 --> 00:04:36,240
+clean room original, eu estou certo e
+
+121
+00:04:34,479 --> 00:04:37,720
+não tem problema nenhum. Beleza? Então,
+
+122
+00:04:36,240 --> 00:04:40,080
+as pessoas estão falando que foi isso
+
+123
+00:04:37,720 --> 00:04:41,639
+que aconteceu. O cara pegou e copiou o
+
+124
+00:04:40,080 --> 00:04:43,080
+projeto. Ele foi reescrito em outra
+
+125
+00:04:41,639 --> 00:04:45,440
+linguagem. Então isso dá mais força
+
+126
+00:04:43,080 --> 00:04:47,080
+ainda ao argumento. E se o cloud que
+
+127
+00:04:45,440 --> 00:04:49,199
+escreveu o código original, porque
+
+128
+00:04:47,080 --> 00:04:51,280
+provavelmente foi, não tem uma proteção
+
+129
+00:04:49,199 --> 00:04:54,440
+de copyright nos Estados Unidos, então é
+
+130
+00:04:51,280 --> 00:04:57,280
+mais um motivo a favor. E a DMCA não
+
+131
+00:04:54,440 --> 00:05:00,320
+conseguiu derrubar, né, porque ela só
+
+132
+00:04:57,280 --> 00:05:03,240
+pode ser ativada, vamos dizer assim, em
+
+133
+00:05:00,320 --> 00:05:05,600
+cópias, não em rewrite, né, reescritas.
+
+134
+00:05:03,240 --> 00:05:07,800
+Já as pessoas que não curtiram, que são
+
+135
+00:05:05,600 --> 00:05:09,759
+contra, né, o claw code, estão falando
+
+136
+00:05:07,800 --> 00:05:11,960
+que no clean room, né, o original, tu
+
+137
+00:05:09,759 --> 00:05:13,960
+não pode ter acesso ao código fonte e
+
+138
+00:05:11,960 --> 00:05:16,800
+eles tiveram. Então isso viola essa
+
+139
+00:05:13,960 --> 00:05:19,840
+parte. Ninguém testou ali em tribunal,
+
+140
+00:05:16,800 --> 00:05:22,840
+né, de fato ali a fazendo uma ação para
+
+141
+00:05:19,840 --> 00:05:25,479
+ver se o feito por IA é válido, porque
+
+142
+00:05:22,840 --> 00:05:27,840
+eles estão argumentando que isso não é
+
+143
+00:05:25,479 --> 00:05:29,520
+legal, né? E ele replica para dones
+
+144
+00:05:27,840 --> 00:05:31,720
+arquiteturais. Então, cara, as
+
+145
+00:05:29,520 --> 00:05:33,280
+finalidades são semelhantes ou as
+
+146
+00:05:31,720 --> 00:05:36,039
+mesmas, né? Então isso pode ser
+
+147
+00:05:33,280 --> 00:05:39,120
+considerado derivativo e aí cairia em
+
+148
+00:05:36,039 --> 00:05:40,840
+uma das cláusulas ali da DMCA e que isso
+
+149
+00:05:39,120 --> 00:05:43,160
+tudo está num território legal
+
+150
+00:05:40,840 --> 00:05:45,400
+completamente novo. Então não dá para
+
+151
+00:05:43,160 --> 00:05:47,880
+julgar só pelas informações que tem,
+
+152
+00:05:45,400 --> 00:05:50,720
+precisa ser estudado porque teoricamente
+
+153
+00:05:47,880 --> 00:05:53,600
+é para cair, tá? E o resultado final que
+
+154
+00:05:50,720 --> 00:05:55,600
+a gente tem até agora é que Antropic
+
+155
+00:05:53,600 --> 00:05:58,440
+derrubou, né, as cópias de Typecript,
+
+156
+00:05:55,600 --> 00:06:00,240
+todas que existiam. Se alguém subir vai
+
+157
+00:05:58,440 --> 00:06:02,520
+cair de novo, mas o cloud code ainda
+
+158
+00:06:00,240 --> 00:06:03,960
+continua de pé, tá? Gostaria de lembrar
+
+159
+00:06:02,520 --> 00:06:06,000
+a todos vocês também, galera, que a
+
+160
+00:06:03,960 --> 00:06:07,440
+gente tem a formação Vibe Code. Então,
+
+161
+00:06:06,000 --> 00:06:09,199
+tá nesse vídeo aqui, provavelmente se
+
+162
+00:06:07,440 --> 00:06:10,800
+interessa por Cloud Code. Aqui é um
+
+163
+00:06:09,199 --> 00:06:12,520
+treinamento completo com mais de 30
+
+164
+00:06:10,800 --> 00:06:14,800
+horas, acesso vitalício, onde tu vai
+
+165
+00:06:12,520 --> 00:06:16,759
+aprender cloud code, Gravity, Codex e
+
+166
+00:06:14,800 --> 00:06:18,840
+outras IAS para fazer programação
+
+167
+00:06:16,759 --> 00:06:21,440
+assistida por IA ou tal do Vibe Code,
+
+168
+00:06:18,840 --> 00:06:23,599
+tá? link vai tá no comentário fixado na
+
+169
+00:06:21,440 --> 00:06:25,360
+descrição. Dá uma olhada lá que com
+
+170
+00:06:23,599 --> 00:06:27,319
+certeza se tu se interessa por essa
+
+171
+00:06:25,360 --> 00:06:29,400
+área, tu vai curtir o treinamento.
+
+172
+00:06:27,319 --> 00:06:31,120
+Lembrando novamente acesso vitalício,
+
+173
+00:06:29,400 --> 00:06:34,120
+sete dias de garantia e também tem grupo
+
+174
+00:06:31,120 --> 00:06:36,319
+VIP no WhatsApp. Beleza? Bom, voltando
+
+175
+00:06:34,120 --> 00:06:38,560
+aqui, mostrar para vocês ali o
+
+176
+00:06:36,319 --> 00:06:41,639
+repositório. Uma coisa interessante é
+
+177
+00:06:38,560 --> 00:06:44,400
+que ele conta aqui como instalar, tá? Só
+
+178
+00:06:41,639 --> 00:06:47,319
+que eu testei aqui e ele simplesmente
+
+179
+00:06:44,400 --> 00:06:50,759
+não roda, tá? Ele tem alguns arquivos
+
+180
+00:06:47,319 --> 00:06:54,280
+ali, mas não tem como fazer o agente
+
+181
+00:06:50,759 --> 00:06:57,599
+rodar, né? Então eu acredito que ele tá
+
+182
+00:06:54,280 --> 00:07:00,360
+numa fase de implementação ainda, não
+
+183
+00:06:57,599 --> 00:07:03,240
+está numa fase de execução, tá? Então é
+
+184
+00:07:00,360 --> 00:07:06,360
+um produto bem cru. A copy do cara aqui,
+
+185
+00:07:03,240 --> 00:07:09,280
+ele escreveu muito bem, falando ali que,
+
+186
+00:07:06,360 --> 00:07:11,400
+né, funciona, que vai poder aceitar
+
+187
+00:07:09,280 --> 00:07:14,639
+qualquer modelo de A. Então tem muita
+
+188
+00:07:11,400 --> 00:07:18,919
+informação orientando a gente que, cara,
+
+189
+00:07:14,639 --> 00:07:21,840
+é de fato o cloud code em open source,
+
+190
+00:07:18,919 --> 00:07:24,720
+mas na prática não tá sendo bem assim,
+
+191
+00:07:21,840 --> 00:07:26,440
+tá? Ele já tá com um site aqui, vou
+
+192
+00:07:24,720 --> 00:07:28,919
+deixar os links na descrição, tá? Onde
+
+193
+00:07:26,440 --> 00:07:30,800
+tu pode acessar e verificar toda a
+
+194
+00:07:28,919 --> 00:07:33,840
+documentação de uma maneira mais
+
+195
+00:07:30,800 --> 00:07:37,800
+estruturada, né, onde não está ali no
+
+196
+00:07:33,840 --> 00:07:40,919
+GitHub. Porém, como eu falei, né, não tá
+
+197
+00:07:37,800 --> 00:07:43,160
+funcional ainda. Aqui ele fala até de 19
+
+198
+00:07:40,919 --> 00:07:45,360
+tools, né, onde vai ter ali as
+
+199
+00:07:43,160 --> 00:07:47,680
+ferramentas que tu vai poder utilizar,
+
+200
+00:07:45,360 --> 00:07:49,759
+mas pelo que eu entendi, é só
+
+201
+00:07:47,680 --> 00:07:51,520
+conceitual, tá? Pode até tentar
+
+202
+00:07:49,759 --> 00:07:53,360
+instalar. Eu recomendo que seja num
+
+203
+00:07:51,520 --> 00:07:56,800
+ambiente isolado, né? Porque a gente não
+
+204
+00:07:53,360 --> 00:07:58,159
+sabe de onde é que surgi isso aqui. E
+
+205
+00:07:56,800 --> 00:08:01,199
+não é legal a gente colocar na nossa
+
+206
+00:07:58,159 --> 00:08:03,240
+máquina. Ó, getting started. Só que olha
+
+207
+00:08:01,199 --> 00:08:05,120
+só, posso estar enganado, tá? e tudo
+
+208
+00:08:03,240 --> 00:08:07,440
+mais, mas ele tá falando aqui que a
+
+209
+00:08:05,120 --> 00:08:09,400
+gente tem que clonar o repositório e
+
+210
+00:08:07,440 --> 00:08:11,960
+instalar as dependência de Python, né?
+
+211
+00:08:09,400 --> 00:08:15,080
+Então a gente vem aqui, ó, e pelo menos
+
+212
+00:08:11,960 --> 00:08:16,479
+até agora não tem aqui o requirements.
+
+213
+00:08:15,080 --> 00:08:19,280
+Então, como é que a gente vai instalar
+
+214
+00:08:16,479 --> 00:08:20,400
+algo que não existe, né? Então, não tem
+
+215
+00:08:19,280 --> 00:08:22,280
+nenhum arquivo para instalar as
+
+216
+00:08:20,400 --> 00:08:25,199
+dependências, ou seja, não dá para
+
+217
+00:08:22,280 --> 00:08:27,639
+rodar, né? Talvez seja por causa da
+
+218
+00:08:25,199 --> 00:08:30,159
+mudança de Python para Rust, né? Porque
+
+219
+00:08:27,639 --> 00:08:32,000
+tem isso aí escrito que tem esse rust
+
+220
+00:08:30,159 --> 00:08:33,479
+core aqui. Mas vamos ver, vamos ver o
+
+221
+00:08:32,000 --> 00:08:34,919
+que acontece aí. Eu acho que é algo que
+
+222
+00:08:33,479 --> 00:08:36,680
+a gente tem que acompanhar. Quando
+
+223
+00:08:34,919 --> 00:08:38,440
+surgiu OpenCloud era algo bem mais
+
+224
+00:08:36,680 --> 00:08:40,279
+funcional, né? Aqui tá algo mais
+
+225
+00:08:38,440 --> 00:08:43,640
+conceitual. Aí eu trouxe aqui também uma
+
+226
+00:08:40,279 --> 00:08:45,920
+comparaçãozinha sobre cloud code versus
+
+227
+00:08:43,640 --> 00:08:47,080
+claw code. Então um é o oficial da
+
+228
+00:08:45,920 --> 00:08:48,839
+Antropic, né? A gente vai ter que pagar
+
+229
+00:08:47,080 --> 00:08:51,640
+para usar. Esse aqui teoricamente vai
+
+230
+00:08:48,839 --> 00:08:53,839
+ser open source guiado pela comunidade.
+
+231
+00:08:51,640 --> 00:08:55,320
+Nada impede que eles repliquem as novas
+
+232
+00:08:53,839 --> 00:08:58,279
+funcionalidades do cloud code, já que
+
+233
+00:08:55,320 --> 00:09:00,399
+eles têm a base, né? E só que isso só o
+
+234
+00:08:58,279 --> 00:09:03,000
+futuro vai nos dizer, né? A gente tem
+
+235
+00:09:00,399 --> 00:09:06,160
+aqui um que foi escrito em Typecript,
+
+236
+00:09:03,000 --> 00:09:08,040
+esse agora em Python mais Rust, né? Tá
+
+237
+00:09:06,160 --> 00:09:11,480
+virando para Rust, pelo que eu entendi
+
+238
+00:09:08,040 --> 00:09:13,160
+ali. O Cloud Code, ele primariamente
+
+239
+00:09:11,480 --> 00:09:14,640
+aceita só modelos antropic, a gente pode
+
+240
+00:09:13,160 --> 00:09:16,839
+plugar outros modelos, beleza? Mas ele
+
+241
+00:09:14,640 --> 00:09:18,399
+foi feito para os modelos antropic. E
+
+242
+00:09:16,839 --> 00:09:20,680
+esse aqui, o cla code ele tem uma
+
+243
+00:09:18,399 --> 00:09:23,000
+promessa de ser provider agnostic, ou
+
+244
+00:09:20,680 --> 00:09:24,320
+seja, aceitar qualquer ll. O cloud Code
+
+245
+00:09:23,000 --> 00:09:27,120
+tem as facilidades de tu colocar via
+
+246
+00:09:24,320 --> 00:09:29,360
+extensão do VS Code, tem a própria o
+
+247
+00:09:27,120 --> 00:09:32,120
+próprio software deles do cloud, né? E
+
+248
+00:09:29,360 --> 00:09:35,240
+aqui seria apenas via terminal, tá?
+
+249
+00:09:32,120 --> 00:09:38,200
+Então é mais limitado para rodar. E aí
+
+250
+00:09:35,240 --> 00:09:41,560
+tem outras diferenças, né, que o cara
+
+251
+00:09:38,200 --> 00:09:44,399
+começou a implementar no seu produto,
+
+252
+00:09:41,560 --> 00:09:46,440
+talvez até para gerar uma diferenciação
+
+253
+00:09:44,399 --> 00:09:48,200
+entre um e outro, né? Bom, quando eu
+
+254
+00:09:46,440 --> 00:09:50,480
+tava fazendo o roteiro, tava com 50.000
+
+255
+00:09:48,200 --> 00:09:53,760
+stars, né? Era mais recente, agora já tá
+
+256
+00:09:50,480 --> 00:09:56,360
+com mais de 100.000. Ainda não. Opa, ó,
+
+257
+00:09:53,760 --> 00:09:58,480
+perdeu o ST. Esse aqui, ó. Não, ainda
+
+258
+00:09:56,360 --> 00:10:02,240
+não. Mas, galera, tá crescendo muito,
+
+259
+00:09:58,480 --> 00:10:04,200
+muito rápido. Aí acompanharem, né, esse
+
+260
+00:10:02,240 --> 00:10:06,600
+pacote aqui. Tem um passo a passo da
+
+261
+00:10:04,200 --> 00:10:09,000
+instalação da VPS, segundo eles, mas
+
+262
+00:10:06,600 --> 00:10:10,399
+como eu falei ali, não funciona
+
+263
+00:10:09,000 --> 00:10:12,720
+completamente, né? A gente vai até uma
+
+264
+00:10:10,399 --> 00:10:15,839
+parte, depois pausa. Ia trazer aqui no
+
+265
+00:10:12,720 --> 00:10:19,200
+vídeo, mas testando ali não funciona
+
+266
+00:10:15,839 --> 00:10:20,959
+100%. Beleza, galera? Por último, se
+
+267
+00:10:19,200 --> 00:10:23,399
+vocês querem aprender a escrever prompts
+
+268
+00:10:20,959 --> 00:10:24,839
+de verdade, baixem o guia de gênia de
+
+269
+00:10:23,399 --> 00:10:26,720
+prompt. Eu vou deixar aqui na descrição,
+
+270
+00:10:24,839 --> 00:10:29,120
+é totalmente gratuito, material bem
+
+271
+00:10:26,720 --> 00:10:31,640
+completo aí para vocês aprenderem a como
+
+272
+00:10:29,120 --> 00:10:33,600
+criar prompt. Olha só, tudo muito novo,
+
+273
+00:10:31,640 --> 00:10:35,440
+tudo muito verde. Enquanto isso, vou
+
+274
+00:10:33,600 --> 00:10:37,079
+deixar aqui também a playlist de cloud
+
+275
+00:10:35,440 --> 00:10:40,360
+code. Editor vai deixar a T aqui. Vou
+
+276
+00:10:37,079 --> 00:10:42,560
+deixar o meu izinho para vocês irem
+
+277
+00:10:40,360 --> 00:10:44,399
+treinando o seu cloud code para quando o
+
+278
+00:10:42,560 --> 00:10:46,000
+cloud code ficar viável, vocês já
+
+279
+00:10:44,399 --> 00:10:47,800
+poderem utilizar suas habilidades.
+
+280
+00:10:46,000 --> 00:10:49,200
+Lembrando, mais de 30 vídeos, tá? bem
+
+281
+00:10:47,800 --> 00:10:51,240
+completo, uma série que a gente tá
+
+282
+00:10:49,200 --> 00:10:53,320
+fazendo aqui no canal para tu aprender
+
+283
+00:10:51,240 --> 00:10:55,079
+cloud code a fundo. Eu quero acompanhar
+
+284
+00:10:53,320 --> 00:10:57,040
+essa história de perto, parece
+
+285
+00:10:55,079 --> 00:10:59,320
+promissora. Eh, sobre a questão da
+
+286
+00:10:57,040 --> 00:11:02,240
+pirataria ali, é, como eu falei, né, tá
+
+287
+00:10:59,320 --> 00:11:05,000
+numa zona cinzenta, eu acredito que será
+
+288
+00:11:02,240 --> 00:11:07,120
+removida, mas temos que ver como segue
+
+289
+00:11:05,000 --> 00:11:09,800
+ali as questões legais. Eu acredito que
+
+290
+00:11:07,120 --> 00:11:11,000
+a antropic vai judicializar, né? Não tem
+
+291
+00:11:09,800 --> 00:11:13,519
+muito outro caminho porque eles vão
+
+292
+00:11:11,000 --> 00:11:16,399
+querer ser os mantenedores originais de
+
+293
+00:11:13,519 --> 00:11:18,200
+produto sem esses clones ali que outras
+
+294
+00:11:16,399 --> 00:11:19,959
+pessoas vão poder fazer por conta
+
+295
+00:11:18,200 --> 00:11:21,440
+própria. Deixa tua opinião aí, que que
+
+296
+00:11:19,959 --> 00:11:23,120
+tu achou da história toda. Tá uma
+
+297
+00:11:21,440 --> 00:11:25,040
+loucura, né? vazou coisa atrás de coisa,
+
+298
+00:11:23,120 --> 00:11:26,880
+agora mais isso aí, mas tá interessante
+
+299
+00:11:25,040 --> 00:11:28,600
+acompanhar. Vou ficando por aqui. Deixe
+
+300
+00:11:26,880 --> 00:11:31,600
+seu like também, se inscreva e espero
+
+301
+00:11:28,600 --> 00:11:31,600
+vocês no próximo vídeo.
+

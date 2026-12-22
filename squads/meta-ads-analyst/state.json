@@ -1,0 +1,22 @@
+{
+  "squad": "meta-ads-analyst",
+  "run_id": "2026-04-07-152325",
+  "status": "completed",
+  "step": { "current": 9, "total": 9, "label": "entrega-telegram" },
+  "agents": [
+    { "id": "marco-metrics", "name": "Marco Metrics", "icon": "📡", "status": "done", "deliverTo": null, "desk": { "col": 1, "row": 1 } },
+    { "id": "dante-dados", "name": "Dante Dados", "icon": "📊", "status": "done", "deliverTo": null, "desk": { "col": 2, "row": 1 } },
+    { "id": "carlos-criativo", "name": "Carlos Criativo", "icon": "🎬", "status": "idle", "deliverTo": null, "desk": { "col": 3, "row": 1 } },
+    { "id": "estela-estrategia", "name": "Estela Estratégia", "icon": "🧭", "status": "done", "deliverTo": null, "desk": { "col": 1, "row": 2 } },
+    { "id": "vera-veredito", "name": "Vera Veredito", "icon": "✅", "status": "done", "deliverTo": null, "desk": { "col": 2, "row": 2 } }
+  ],
+  "handoff": {
+    "from": "vera-veredito",
+    "to": "entrega-telegram",
+    "message": "Relatório entregue via Telegram.",
+    "completedAt": "2026-04-07T16:55:30Z"
+  },
+  "startedAt": "2026-04-07T15:23:25Z",
+  "updatedAt": "2026-04-07T16:55:30Z",
+  "completedAt": "2026-04-07T16:55:30Z"
+}

@@ -1,0 +1,70 @@
+{
+  "squad": "video-wil",
+  "status": "inactive",
+  "step": {
+    "current": 1,
+    "total": 9,
+    "label": "checkpoint-tipo-video"
+  },
+  "agents": [
+    {
+      "id": "roteirista",
+      "name": "Roteirista",
+      "icon": "\ud83c\udfac",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 1,
+        "row": 1
+      }
+    },
+    {
+      "id": "revisor",
+      "name": "Revisor",
+      "icon": "\u2705",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 2,
+        "row": 1
+      }
+    },
+    {
+      "id": "gerador-imagens",
+      "name": "Gerador de Imagens",
+      "icon": "\ud83d\uddbc\ufe0f",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 3,
+        "row": 1
+      }
+    },
+    {
+      "id": "dark-video-composer",
+      "name": "Dark Video Composer",
+      "icon": "\ud83c\udf11",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 1,
+        "row": 2
+      }
+    },
+    {
+      "id": "react-video-composer",
+      "name": "React Video Composer",
+      "icon": "\ud83c\udfad",
+      "status": "idle",
+      "deliverTo": null,
+      "desk": {
+        "col": 2,
+        "row": 2
+      }
+    }
+  ],
+  "handoff": null,
+  "startedAt": "2026-04-07T14:07:23Z",
+  "updatedAt": "2026-04-07T14:07:23Z",
+  "exitReason": "orphaned_state_cleaned"
+}

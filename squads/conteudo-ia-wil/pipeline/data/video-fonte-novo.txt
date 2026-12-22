@@ -1,0 +1,179 @@
+lançou o Queen 3.6 Plus, é um modelo de A da Alibaba, que compete com os melhores
+modelos do mercado, como o ChatPT, o Cloud Opus, o Gemini e outros. O legal desse modelo é que ele é
+muito barato, em comparação com o Cloud Opus ele chega a ser 10 vezes mais barato. Isto for ver as
+análises dos modelos, onde eles são testados para programação e outras tarefas, ele fica bem
+realizado com o Cloud Opus. Ou seja, um modelo que é muito mais econômico, mais vantajoso para o nosso
+bolso, tem quase o mesmo potencial do melhor modelo da atualidade. Hoje o que eu falo sobre ele, sobre
+esse lançamento e também te dá maneiras gratuitas de testar, porque ele está disponível em vários
+locais para poder utilizar e testar e ver se é para ti. E claro, se tu curtir, tu pode estar utilizando
+o API pagando no precinho, que vale bastante a pena também. Eu fiz vários projetos de teste aqui,
+então não só vou mostrar para vocês como utilizar gratuitamente, mas também vou mostrar algumas
+coisas que eu fiz com ele, que ficaram bem legal. Para quem não conhece, sou Matheus Batiste,
+programador há mais de 10 anos e estou aqui aventurando hoje no mundo da A, trazendo só as
+melhores novidades para vocês. Se curtir a ideia, se curtir a didática, deixa ter o like e também
+clicar aqui no canal para receber vídeo todos os dias. Agora lá, bora conhecer o Queen ou Queen,
+como preferi chamar. Chega aí. Então, galera, fiz aqui um pequeno resumão do modelo. Então,
+é um modelo top tier, a gente pode comparar com opus tranquilamente e ela saiu grátis. Então,
+ela está num período de gratuidade, não se sabe quando vai acabar, beleza, mas tu pode utilizar
+de forma gratuita para programar ou também testar via chat, como se fosse um chat ept. Eu vou
+gostar de todas as maneiras. Bom, é um modelo flagship da Alibaba. Então, é uma empresa grande que
+está por trás, uma empresa chinesa. Eu gosto quando vêm esses modelos como Queen de Psique,
+porque eles começam a trazer mudanças também nos modelos oscidentais, vamos dizer assim.
+Isso é bem interessante, a gente começa a ganhar novidades, às vezes redução de preço.
+Bem legal. Ele tem foco em a gente coding, vibe coding multimodal. Então, bem focado
+para programação, podemos dizer assim. Arquitetura híbrida, isso aqui é mais técnico, não é,
+galera? Linear a attention, mais space mixture of experts. Depois, para que a gente vai interesse,
+nem ao procurar a day, para poder entender melhor como ele funciona por baixo dos panos. Bom,
+a gente vai poder utilizar ele gratuitamente, ele aceita um milhão de tokens de contexto,
+não que isso seja bom, porque quanto mais contexto, aí pode se embaralhar, mas é legal ter
+números maiores para a gente poder também conseguir resultados melhores. O 65 mil tokens de
+output considerável, a saída é o que vem para a gente, então a gente consegue receber mais código
+que a gente vai programando, e três vezes mais rápido que o opus. Lembrando que agilidade não
+quer dizer qualidade, mas é legal a gente pedir alguma coisa e receber muito mais rápido. Esse delay
+que vai receber na demora de outros modelos, pode impactar também no atraso de uma entrega,
+por exemplo. Aqui eu trouxe um pouco de pricing, lá do OpenHow, talvez tenha alguma variação,
+se a gente estiver falando direto da empresa, ou alguma promoção sazonal, mas a gente tem essa
+realidade hoje. O Quen3.6 Plus está de graça, mas o real dele vai ser entre 50 centavos e 2
+porque não saiu o pricing correto ainda, beleza? É algo muito novo, saiu dia 2 de abril. E o output
+é a saída que a gente recebe, 3 a 6 dólares, mas nada definido ainda, nada marcado na pedra,
+tu pode comparar com as outras empresas aqui, que acabam sendo mais custosas em alguns casos,
+beleza? Bom, ele tem alguns recursos interessantes, a gente que coding, quebra as tarefas e planeja,
+executa loop em décimo de faz sozinho, não precisa ficar continuando, visual code em multimodal,
+chenftof, então essas ferramentas, essas tools que eles têm acesso, é bem interessante porque
+às vezes a gente vê um modelo barato, só que ele não serve mais do que um chat pra gente, ele só
+responde as coisas, ele não consegue criar código, criar arquivo, acessar pesquisa na internet,
+e aqui a gente tem um modelo bem completo. Eu só trouxe isso pra mostrar pra vocês que
+ele realmente é bem interessante, tá? Bom, aqui fala um pouco de benchmarking, a gente vê que ele
+perde em desenvolvimento, fica bem próximo, e alguns outros ele ganha, então esse aqui é de
+que há, esse aqui é alguma coisa relacionada a documentos, esse aqui é terminal, então ele
+tem pontuações melhores em alguns quesitos, em programação ele fica perto. Como é que a gente
+pode utilizar grátis, a parte mais interessante? Tem várias formas, a gente pode estar utilizando
+cloud mais open router, no próprio queen, a gente consegue fazer um chat ali, tipo chat ept, bem
+tranquilo, client com open router ou cloud code mais olama, tá? O modelo do olama tá pra sair,
+eu acho que não saiu ainda, beleza? Mas é algo que você tá confirmado e ele é open source,
+então ele vai sair lá. Mas o garantidão é esses três aqui, que vão rodar web, né? Geralmente o
+olama, só você vai conseguir rodar se tiver uma versão cloud, se tiver só o modelo pra baixar vai
+ser bem difícil, que é um modelo parrudo, tá? Bom, botei aqui, se tiver um GPU forte, mas às
+vezes tem a versão cloud também, então pode ser gratuito, de certa forma, né? Bom, então vamos lá,
+vamos começar a rodar esse cara, antes de começar, não esqueça, a gente tem a formação vibe code,
+aqui isso que é aprender a programar de forma assistida por IA, né? O termo vibe code, que a gente usa
+e esse é o treinamento correto, tá galera? É muito completo, tem mais de 35 horas,
+vários projetos pra tu fazer da ideia ao deploy, é acesso vitalício e também tem o grupo VIP de
+alunos no whatsapp, o link vai tá no comentário fixado, recomendo darem uma olhada na página e
+verem esse vídeo aqui, aqui eu expliquei tudo como se passa o treinamento, tudo que ele tem, como é que
+vai ser lá dentro e é menos de 15 minutos, vídeos super rápido, só pra tu entender certinho todos
+os projetos, beleza? Tô te esperando lá pra gente criar vários projetos aí, como vibe code. Bom,
+vamos lá, primeira forma de utilizar chat.quain.ai, o próprio site deles, né? Já tá aqui no modelo
+plus e aqui a gente vai ter uma forma aí, que tá utilizando esse modelo, aí como se fosse um chat
+modo, não vai ser tão versátil assim pra programação, né? A gente vai precisar de trair código
+aqui e tudo mais, mas funciona, é uma forma de testar esse cara. Outra forma é via open
+halter, tu pode tá configurando aí o teu IDE de programação pra essa API aqui, né? Quain,
+Quain 3.6 Plus Free, tu vai ter acesso a ele de forma gratuita, beleza? É uma das formas, mas aqui eu
+acho que mais simples de todas pra mim é o kilo code. O que acontece? É uma extensão do versi code
+que vai ter alguns modelos gratuitos liberados e um deles é o Quain 3.6 Plus, então não precisa
+estar lá nada, só a extensão, que fica muito mais simples o setup, mas tu pode seguir da maneira que
+tu quiser, eu vou seguir assim utilizando o kilo code, beleza? Bom, galera, eu já abri aqui o versi code
+que basta, vazia, beleza? Tu vai vir aqui no marketplace e procurar por kilo, tá? Essa é a
+extensão que eu tô utilizando, só pra tu entender como que eu fiz pra tê-la. Quando tu instala,
+vai aparecer o iconizinho igual do cloud code, pra quem se interessa, né? Em cloud code,
+também dá pra fazer via extensão. Inclusive, galera, então a playlist completa de cloud code
+vai de 30 vídeos, eu vou deixar o exemplo se você sair depois, é quase um curso gratuito aqui pra
+vocês. Bom, mas voltando aqui, eu clico no kilo, ele vai abrir pra mim com uma interface assim, bem
+funcional, né? E aqui nos modelos, ó, mesmo que já tá selecionado o 3.6 Plus, tu vai poder selecionar
+esse modelo gratuito. Ele recomenda alguns e tal, mas só tu procurar aqui, põe,
+e ele vai liberar gratuitamente pra ti. E aí, pasta, tu pediu que tu quiser. Então aqui eu vou
+pedir uma land-in-page, vou fazer algo bem simples, depois eu vou mostrar alguns projetos mais complexos.
+Eu fiquei o dia todo testando aqui, galera, e alguns projetos eu fiz em um a três prontes, alguns
+projetos que eu tô quebrando aqui, é porque tem alta demanda de usas API, né, que eu já
+que tá gratuita. Eu não sei se eu vou conseguir mostrar a todos, mas eu vou tentar mostrar o
+máximo possível, tá? Bom, pra criar land-in-page, é algo bem simples. Tu pode vir aqui e colocar no
+modo Fink em um instante, né? Pra mudar a forma de raciocínio do modelo. Isso aqui é algo do
+kilo code mesmo, tá? Tu pode pedir aqui alguma outra etapa de planejamento, de programação,
+né? Mas vamos lá. Crie uma land-in-page para um escritório de advocacia, no fim, coloque
+formulário de contato. Projeto em HTML, CSS e JavaScript. Então eu vou pedir assim.
+Depende como for o kilo, faz algumas perguntas pra gente. Não tem nada a ver com o modelo da Quint,
+tá? Mas o resultado é bem bacana, eu já fiz alguns testes aqui, eu gostei bastante.
+E galera, normal demora um pouquinho, tá? Como eu falei, o servidor, como é gratuito, tá
+sobrecarregado, mas tu vai conseguir ter o teu projeto pronto, porque ele entrega. Ele tem
+um modo aqui de trabalho, ele fica esperando as próximas aquisições, mesmo se dá limite de
+conta, ele vai tentar de novo depois, tá? E lembrando que isso é um horário de pico, né?
+Um horário não tão movimentado e tá bem tranquilo de utilizar. Olha, vejam aqui, ele tá escrevendo
+index HTML e tá batendo limite, né? Mas ele vai tentar de novo, ó, high demand, ele tá falando,
+né? Mas tá trazendo, uma hora vai terminar. Você demora um pouco mais do que necessário aqui
+para o projeto desse, mas ele vai conseguir dar um resultado bem satisfatório pra gente.
+Então, olha só, galera, terminou aqui, tá? Não apareceu quanto tempo, mas foi cerca de três
+minutos, tá? Então, ele deu algumas instruções de como rodar, eu vou abrir com live server mesmo.
+Olha só, galera, ele me trouxe aqui um projeto bem bacana. Vejam que o prompt foi bem simples, né?
+Ele conseguiu entregar pra gente uma página OK, né? Se eu ficasse aqui trabalhando mais no prompt,
+mais detalhes, provavelmente eu teria um projeto bem melhor, mas assim, já é um projeto bom para
+uma landing page de um escritório de advocacia. Tem detalhes, tem uma fonte diferenciada, cores boas,
+tá bem bacana. E é dessa maneira que vocês vão utilizar, né? Basta utilizar ali o Kilo ou outro
+software que possa se conectar à PI gratuita do OpenHalter e pedir os prômpitos. Ele vai criar
+os prômpitos normalmente, como se fosse ali com Cloud Code, anti-graph e da vida. E inclusive,
+gostaria que vocês comentassem os testes de vocês se o modelo é bom ou não. Comentei que eu quero
+saber como é que vocês utilizaram o Queen 3.6 Plus. E, galera, antes de mostrar os meus projetos, eu
+queria comunicar a vocês também que a gente tem um guia de NL de prompt do básico avançado disponível
+gratuitamente aqui na descrição desse vídeo. Então, baixa lá, você vai aprender a criar prômpitos
+para poder criar projetos melhores também. Beleza? Fica a dica aí. Pô, galera, eu fiz coisas simples
+e coisas que eu considerei também legais, né? Primeiro, eu tentei um clonzinho Spotify aqui,
+prompt bem tranquilo também, um prompt só. Ele fez aqui a view da home, das playlists. Então,
+ficou simples, mas ele foi bem efetivo ao clonar o projeto. Então, curti bastante o resultado.
+Pô, tentei fazer algo mais 3D, assim, que tivesse uma animação e várias coisas se mexendo.
+O resultado não foi tão bom, mas... Esse aqui é um aquário. Mas eu curti, assim, um prompt só.
+Eu consegui ter um resultado como esse, tá? Então, é algo desenhado, onde eu posso alimentar ali,
+a peça animaçãozinha. Eu consegui aumentar a força da corrente. Claro que tem uns bugzinhos ali,
+né? Mas como eu falei, um prompt só foi um resultado bem interessante aqui para o aquário, tá?
+Eu fiz também um clonzinho de Super Mario, esse que tem até som. Esse aqui, eu acho, foram dois
+prompts. Eu vou livrar o som para vocês aqui, ó. Então, dois promptzinhos, consegui fazer um joguinho
+bem interessante Super Mario. Claro, né, galera? A gente fala assim, ah, não é algo útil, tá?
+A gente fala isso, né? Mas, pô, é para testar o que um modelo que acabou de ser lançado pode
+proporcionar para a gente. Isso aqui, às vezes, envolve muito mais código do que um projeto web.
+Então, por isso, os jogos são boas maneiras de testar modelos, tá? Outro aqui que também
+impressionou bastante foi esse aqui, que é tipo um aspecto medieval onde utilizou 3ds para poder
+fazer as cenas e tal. Claro, esse que foi três prompts, não me engano. Ele até mata os bichos, ó.
+Tem spawn de waves e tal, ele pula. Então, ficou bem bacana também, né? Claro, novamente, tem
+que trabalhar um pouquinho melhor, a iluminação tá legal, mas qual é o resultado que eu tive ali
+com o modelo que tá gratuito agora, né? A gente poderia melhorar bastante com outros prompts.
+Então, bem interessante aqui esse jogo, tipo, um FPS medieval. Eu já fiz um joguinho de corrida,
+ficou bem interessante esse aqui também. Ele só está demorando um pouquinho para acelerar,
+mas depois ele fica bom. E a ideia é, tipo, aquele jogo do metrô, né? Subway riders,
+se não me engano. E tu vai desviando os obstáculos e correndo na pista para poder fazer o máximo
+de pontuação possível. Então, eu posso ir aqui, vou pegar aqui alguma power up.
+Então, olha só, cara, esse aqui foi dois ou três prompts, se não me engano.
+O resultado foi bem interessante também. Como eu falei, né, galera? A gente tava ali com as
+limitações de tempo e tal, então, tava bem ruim para testar, né? É mais quando a gente
+tinha coisas mais complexas para fazer, mas mesmo assim, não deixou a desejar. A gente já testou
+coisa bem pior aqui e provavelmente eu vou testar o Queen no projeto reais mesmo. Vou pagar API deles
+quando lançar oficialmente para a gente poder fazer testes em projetos que seriam utilizados,
+de forma real, né? Também fiz uma representação de sistema solar aqui,
+um zoom e tal, tem a rotação, né? Alguns planetas não estão funcionando ainda, foi um prompt só,
+explicando planetaridades formações. Outro resultado aí também. Interessante, né?
+E, galera, eu fiz um corte aqui para iniciar outros projetos que eu fiz também, tá?
+E não foi essa plataforma de quiz, então, eu vou testar até com vocês aqui para ver se funciona.
+Olha, o Modo Light Dark não funciona. Registro, vamos ver aqui. Então, já são sistemas maiores, né?
+Contenticação e tudo mais. Vou registrar. Olha, ele criou a conta. Tem aqui o ranking.
+Não criou, perfil não criou.
+Vou ver se eu consigo fazer um quiz. Tem um erro do next ali, ó. Mas tá funcionando,
+foi tudo com o Queen. Deixa eu ver o que foi com esse final. Tá aceitando eu não responder nada.
+No final, ele não deixa. Vamos ver aqui. Então, em quiz, ele carregou os resultados.
+Então, vejam aqui. Tem algumas páginas que não existem ainda, mas ele já tá funcionado.
+Esse aqui também, um prompt só, tá? Então, entregou bastante código.
+Só teve um problema na hora de rodar ali, que eu tive que sofrer um pouco mais,
+mas tá bem legal, né? Resultado bem interessante. Esse aqui não tá iniciando,
+que também é a mesma coisa, né? Ele fez o projeto de um blog e se eu consegui rodar antes,
+deu, pediu um ajustezinho, desceriam dois prompts, mas agora ele deu o programa pra rodar.
+Vou ver se consigo fazer rodar aqui pra mostrar pra vocês. É, galera, esse aqui eu realmente vou
+ficar devendo pra vocês, mas tinha ficado um blog com layout simples, como do quiz aqui,
+mas funcional, tá? Pra ver os posts e tal. Eu não lembro exatamente o erro que eu tive.
+Eu acho que foi na parte de registro, mas esse aqui funciona tudo bem, um prompt só,
+bem bacana, o resultado do Queen. Bom, é uma IA, um modelo de IA que provavelmente eu vou
+testar mais pra poder ver os limites do modelo, né? Que eu fiz vários testes do lado e tal.
+Como eu falei, um a três prompts por projeto. Curti o que foi entregue, né? Eu acredito que
+se a gente testa qual o pau com o cloud, provavelmente o ovos ali vai sair melhor, né,
+galera? Mas também tem a grande diferença de que eu tô utilizando tudo dessa parte gratuita.
+Então, pode ter algum problema nas requisições e respostas por causa dessas oscilações. Então,
+o ideal mesmo seria pegar, pagar o modelo e ver ali um contra o outro. Quem sabe,
+a gente não traz aqui no canal. Bom, agora é com vocês, comentem o que eu acharam,
+não se esqueçam também, deixa aquele like, se inscreva pra fortalecer o meu trabalho,
+e tô esperando vocês também na formação webcult. Bom, galera, eu ficando por aqui,
+um abraço e até o próximo vídeo. Valeu!

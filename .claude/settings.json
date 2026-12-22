@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yt-dlp --write-auto-sub --sub-lang \"pt,pt-BR,en\" --sub-format srt --skip-download --convert-subs srt -o \"squads/conteudo-ia-wil/pipeline/data/video-fonte\" \"https://www.youtube.com/watch?v=Sm9k2PkiDLs&list=PLNsWi3fMyfqenRSJY5rAf1BwEd0msu8Jb&index=28\")",
+      "mcp__playwright__browser_press_key",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_evaluate",
+      "mcp__plugin_telegram_telegram__reply",
+      "mcp__playwright__browser_click",
+      "Edit(/.claude/skills/opensquad/**)"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+name: meta-ads-analyst
+title: "Análise de Tráfego"
+display_name: "Análise de Tráfego"
+description: >
+  Squad de análise de campanhas Meta Ads. Coleta dados via API, analisa métricas
+  de funil (CPM, CTR, CPC, Initiate Checkout, Compras, ROAS), avalia criativos
+  por hook e body copy, e gera recomendações priorizadas de otimização com
+  sugestões de variações dos melhores criativos.
+version: "1.0.0"
+created: "2026-04-06"
+mode: alta-performance
+
+skills:
+  - web_search
+  - web_fetch
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+
+agents:
+  - id: marco-metrics
+    path: ./agents/marco-metrics.agent.md
+  - id: dante-dados
+    path: ./agents/dante-dados.agent.md
+  - id: carlos-criativo
+    path: ./agents/carlos-criativo.agent.md
+  - id: estela-estrategia
+    path: ./agents/estela-estrategia.agent.md
+  - id: vera-veredito
+    path: ./agents/vera-veredito.agent.md

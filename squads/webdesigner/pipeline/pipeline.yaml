@@ -1,0 +1,45 @@
+name: "WebDesigner Pipeline"
+squad: webdesigner
+version: "1.0.0"
+
+steps:
+  - file: steps/step-01-brief-checkpoint.md
+    type: checkpoint
+  - file: steps/step-02-bruno-research.md
+    agent: bruno-brief
+    execution: subagent
+  - file: steps/step-03-brief-approval.md
+    type: checkpoint
+  - file: steps/step-04-clara-copy.md
+    agent: clara-conversao
+    execution: inline
+  - file: steps/step-05-copy-approval.md
+    type: checkpoint
+  - file: steps/step-06-davi-design.md
+    agent: davi-design
+    execution: inline
+  - file: steps/step-07-design-approval.md
+    type: checkpoint
+  - file: steps/step-08-fabio-dev.md
+    agent: fabio-firebase
+    execution: inline
+  - file: steps/step-09-dev-approval.md
+    type: checkpoint
+  - file: steps/step-10-renata-review.md
+    agent: renata-revisao
+    execution: inline
+  - file: steps/step-11-final-approval.md
+    type: checkpoint
+
+checkpoints:
+  - step-01-brief-checkpoint
+  - step-03-brief-approval
+  - step-05-copy-approval
+  - step-07-design-approval
+  - step-09-dev-approval
+  - step-11-final-approval
+
+on_reject:
+  step-10-renata-review:
+    loop_to: step-04-clara-copy
+    max_cycles: 3

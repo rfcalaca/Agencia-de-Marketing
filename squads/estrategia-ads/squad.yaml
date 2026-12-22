@@ -1,0 +1,66 @@
+name: estrategia-ads
+display_name: "Estratégia de Ads"
+description: >
+  Squad de estratégia completa de publicidade paga. A partir de uma URL ou briefing,
+  lança 5 agentes em paralelo para construir personas de audiência, estratégia criativa,
+  arquitetura de funil, inteligência competitiva e alocação de orçamento.
+  Produz um Ad Readiness Score (0-100) e relatório pronto para cliente.
+  Baseado no engine ai-ads-claude (zubair-trabzada/ai-ads-claude).
+version: "1.0.0"
+created: "2026-04-13"
+updated: "2026-04-13"
+
+skills:
+  - estrategia-ads/skills/SKILL.md
+
+agents:
+  - id: ads-audience
+    name: Pesquisa de Audiência
+    icon: 🎯
+    role: audience
+    file: agents/ads-audience.md
+    desk: { col: 1, row: 1 }
+
+  - id: ads-creative
+    name: Estratégia Criativa
+    icon: 🎨
+    role: creative
+    file: agents/ads-creative.md
+    desk: { col: 2, row: 1 }
+
+  - id: ads-funnel
+    name: Arquitetura de Funil
+    icon: 🏗️
+    role: funnel
+    file: agents/ads-funnel.md
+    desk: { col: 3, row: 1 }
+
+  - id: ads-competitive
+    name: Inteligência Competitiva
+    icon: 🔍
+    role: competitive
+    file: agents/ads-competitive.md
+    desk: { col: 1, row: 2 }
+
+  - id: ads-budget
+    name: Alocação de Orçamento
+    icon: 💰
+    role: budget
+    file: agents/ads-budget.md
+    desk: { col: 2, row: 2 }
+
+output:
+  versioned: true
+  folder_pattern: "{YYYY-MM-DD}_{HH-MM}_{slug}"
+  base_dir: output
+
+how_to_run: >
+  Execute /ads strategy <url> para uma estratégia completa, ou use subcomandos
+  individuais: /ads audience, /ads creative, /ads funnel, /ads budget, /ads competitors,
+  /ads copy, /ads hooks, /ads video, /ads keywords, /ads testing, /ads landing, /ads audit.
+
+report_footer: |
+  Regras para o rodapé de todos os relatórios gerados por este squad:
+  - INCLUIR: "*Relatório gerado pelo Squad Estratégia de Ads*"
+  - INCLUIR: "*Score final: XX/100 — STATUS: ...*"
+  - EXCLUIR: qualquer menção a "Engine:", "ai-ads-claude", "zubair-trabzada" ou repositórios externos

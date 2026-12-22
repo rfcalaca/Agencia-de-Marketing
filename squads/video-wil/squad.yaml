@@ -1,0 +1,298 @@
+name: video-wil
+display_name: "Produção de Vídeos — Wil"
+description: >
+  Squad completo de produção de vídeos para o canal do Wil.
+  Cobre desde a geração do roteiro até a entrega final em todos os formatos:
+  YouTube longo, Shorts, Instagram Reels e TikTok.
+  Suporta vídeo real gravado pelo Wil ou avatar de IA gerado a partir do roteiro.
+  Inclui edição premium, corte automático de clipes, legendas e dublagem (EN/ES) com lipsync.
+version: "2.0.0"
+created: "2026-04-07"
+updated: "2026-04-30"
+performance_mode: economico
+
+output:
+  versioned: true
+  folder_pattern: "{YYYY-MM-DD}_{HH-MM}_{slug}"
+  base_dir: pipeline/output
+
+creator:
+  name: Wil
+  type: personal_brand
+  niche: Inteligência Artificial aplicada a negócios
+  platforms:
+    - youtube
+    - instagram
+    - tiktok
+  tone: acessível e inspirador
+  audience: empreendedores e founders brasileiros
+
+# ════════════════════════════════════════════════════════
+# PIPELINE
+# ════════════════════════════════════════════════════════
+
+pipeline:
+
+  # ─── ENTRADA ─────────────────────────────────────────
+
+  - step: 1
+    id: checkpoint-modo
+    name: "O que vamos produzir?"
+    type: checkpoint
+    description: >
+      Wil escolhe o ponto de partida do pipeline.
+    options:
+      - label: "Criar vídeo do zero"
+        description: "Definir tema → roteiro → gravar avatar ou aguardar gravação do Wil → editar"
+      - label: "Editar vídeo existente"
+        description: "Wil envia um vídeo gravado → editar premium, legendar, dublar"
+      - label: "Gerar Shorts/Reels a partir de vídeo longo"
+        description: "Wil envia vídeo longo → IA identifica melhores trechos → gera clipes curtos"
+
+  # ─── BLOCO A: CRIAÇÃO DO ZERO ────────────────────────
+
+  - step: 2
+    id: checkpoint-formato
+    name: "Formato do Vídeo"
+    type: checkpoint
+    condition: "modo == 'criar'"
+    options:
+      - label: "YouTube Longo (8–15 min)"
+        description: "Roteiro completo com hook, desenvolvimento e CTA"
+      - label: "Short / Reel / TikTok (15–60s)"
+        description: "Uma ideia forte, hook direto, loop"
+    description: "Wil escolhe o formato alvo"
+
+  - step: 3
+    id: checkpoint-fonte-tema
+    name: "Fonte do Conteúdo"
+    type: checkpoint
+    condition: "modo == 'criar'"
+    options:
+      - label: "Tema livre"
+        description: "Wil descreve o tema — Roteirista pesquisa e cria do zero"
+      - label: "Reescrever vídeo de referência"
+        description: "Wil envia URL do YouTube ou Instagram — transcrever e reescrever"
+    description: "Base para criação do roteiro"
+
+  - step: 4
+    id: roteirista
+    name: "Roteirista"
+    agent: roteirista
+    execution: subagent
+    condition: "modo == 'criar'"
+    description: >
+      Se tema livre: pesquisa, estrutura e escreve o roteiro adaptado ao formato e ao tom do Wil.
+      Se referência: baixa áudio, transcreve com Whisper, reescreve mantendo estrutura narrativa.
+      Inclui hook, desenvolvimento, CTA e sugestão de thumbnail.
+    output: pipeline/output/{run_id}/roteiro.md
+
+  - step: 5
+    id: checkpoint-roteiro
+    name: "Aprovação do Roteiro"
+    type: checkpoint
+    condition: "modo == 'criar'"
+    description: "Wil revisa e aprova o roteiro. Pode pedir ajustes antes de prosseguir."
+
+  - step: 6
+    id: checkpoint-fonte-video
+    name: "Fonte do Vídeo"
+    type: checkpoint
+    condition: "modo == 'criar'"
+    options:
+      - label: "Gerar avatar de IA (HeyGen)"
+        description: "Sistema gera o vídeo com avatar realista do Wil lendo o roteiro"
+      - label: "Vou gravar eu mesmo"
+        description: "Wil grava e envia o vídeo — pipeline aguarda o arquivo"
+    description: "Wil decide se grava ele mesmo ou usa avatar de IA"
+
+  - step: 7
+    id: gerador-avatar
+    name: "Gerador de Avatar"
+    agent: gerador-avatar
+    execution: subagent
+    condition: "modo == 'criar' and fonte_video == 'avatar'"
+    description: >
+      Gera o vídeo com avatar do Wil via HeyGen API usando o roteiro aprovado.
+      Usa o avatar e voz configurados na conta HeyGen do Wil.
+      Faz polling até o vídeo estar pronto e baixa o arquivo MP4.
+    output: pipeline/output/{run_id}/video-raw.mp4
+
+  # ─── BLOCO B: EDIÇÃO PREMIUM ─────────────────────────
+
+  - step: 8
+    id: video-editor
+    name: "Editor de Vídeo"
+    agent: video-editor
+    execution: subagent
+    condition: "modo == 'criar' or modo == 'editar'"
+    description: >
+      Recebe o vídeo (gravado pelo Wil ou gerado por avatar).
+      Aplica edição premium conforme o formato:
+
+      SEMPRE:
+        - Remove pausas longas e silêncios (ffmpeg silencedetect)
+        - Normaliza áudio para -16 LUFS (ffmpeg loudnorm)
+        - Correção de cor básica (brilho, contraste, saturação via ffmpeg eq)
+
+      SE YouTube Longo:
+        - Transições crossfade entre seções principais
+        - Zoom suave (Ken Burns) em momentos de destaque
+        - Música instrumental de fundo com fade in/out nos extremos
+        - Identifica e salva o melhor frame para thumbnail
+
+      SE Short / Reel / TikTok:
+        - Reencadra para 9:16 (1080×1920) com auto-crop centrado no rosto
+        - Ritmo de corte acelerado
+        - Hook visual (texto animado) nos primeiros 2s
+
+      Exporta vídeo editado pronto para legenda e dublagem.
+    output: pipeline/output/{run_id}/video-editado.mp4
+
+  # ─── BLOCO C: LEGENDAS ───────────────────────────────
+
+  - step: 9
+    id: checkpoint-legendas
+    name: "Legendas"
+    type: checkpoint
+    options:
+      - label: "Sim — adicionar legendas"
+        description: "Whisper transcreve, renderiza legendas animadas estilo premium"
+      - label: "Não — sem legendas"
+        description: "Prosseguir sem legendas"
+    description: "Wil decide se quer legendas no vídeo"
+
+  - step: 10
+    id: legendador
+    name: "Legendador"
+    agent: video-editor
+    execution: subagent
+    condition: "legendas == true"
+    description: >
+      Transcreve o áudio com Whisper (modelo medium, pt-BR).
+      Renderiza legendas animadas estilo premium no vídeo:
+        - Fonte bold com contorno escuro para legibilidade
+        - Palavra atual destacada em cor ao ser falada (karaoke style)
+        - Posição: 80% da altura para não cobrir o rosto
+        - Tamanho adaptado ao formato (menor no longo, maior no short)
+      Usa ffmpeg + arquivo ASS para renderizar as legendas.
+    output: pipeline/output/{run_id}/video-legendado.mp4
+
+  # ─── BLOCO D: CORTE DE SHORTS/REELS ─────────────────
+
+  - step: 11
+    id: checkpoint-cortar-shorts
+    name: "Gerar Shorts/Reels"
+    type: checkpoint
+    options:
+      - label: "Sim — gerar clipes curtos automaticamente"
+        description: "IA identifica os melhores trechos e gera até 5 Shorts/Reels"
+      - label: "Não — encerrar aqui"
+        description: "Finalizar sem gerar clipes curtos"
+    description: "Wil decide se quer gerar Shorts e Reels a partir do vídeo longo"
+
+  - step: 12
+    id: cortador-shorts
+    name: "Cortador de Shorts"
+    agent: video-editor
+    execution: subagent
+    condition: "cortar_shorts == true or modo == 'shorts'"
+    description: >
+      Analisa o vídeo com Whisper para identificar os melhores trechos:
+        - Momentos de alta energia, impacto emocional ou insight forte
+        - Frases que funcionam como hook isolado
+        - Trechos de 30–59s com começo, meio e fim claros
+      Gera até 5 clipes curtos em ordem de potencial viral:
+        - Reencadra para 9:16 (1080×1920) com auto-crop no rosto
+        - Adiciona legendas animadas
+        - Hook de texto nos primeiros 2s
+        - Normaliza áudio
+      Nomeia os clipes: short_01.mp4 (melhor) até short_05.mp4.
+    output: pipeline/output/{run_id}/shorts/short_{01..05}.mp4
+
+  # ─── BLOCO E: DUBLAGEM ───────────────────────────────
+
+  - step: 13
+    id: checkpoint-dublagem
+    name: "Dublagem"
+    type: checkpoint
+    options:
+      - label: "Inglês (EN)"
+        description: "F5-TTS com voz clonada do Wil"
+      - label: "Espanhol (ES)"
+        description: "XTTS v2 com voz clonada do Wil"
+      - label: "EN + ES"
+        description: "Gera as duas versões dubladas"
+      - label: "Não — sem dublagem"
+        description: "Finalizar sem versão dublada"
+    description: "Wil decide se quer versão dublada e em qual idioma"
+
+  - step: 14
+    id: tradutor-dubber
+    name: "Tradutora & Dubladora"
+    agent: tradutor-dubber
+    execution: subagent
+    condition: "dublagem != 'nao'"
+    description: >
+      Para cada idioma solicitado:
+        1. Traduz o roteiro preservando tom, ritmo e CTAs
+        2. Gera áudio com voz clonada do Wil:
+           - EN: F5-TTS (f5-tts_infer-cli) com _voices/wil-clone-ref.wav
+           - ES: XTTS v2 (~/venvs/xtts/bin/python3.11) com _voices/wil-clone-ref.wav
+        3. Ajusta velocidade para sincronizar com duração do vídeo original
+      Referência de voz: squads/video-wil/_voices/wil-clone-ref.wav
+    output: pipeline/output/{run_id}/audio/dubbed-{lang}.wav
+
+  - step: 15
+    id: checkpoint-lipsync
+    name: "Lipsync"
+    type: checkpoint
+    condition: "dublagem != 'nao'"
+    options:
+      - label: "Sim — aplicar lipsync"
+        description: "Wav2Lip local com MPS no M4. ~19x tempo real — vídeo de 8min leva ~3h"
+      - label: "Não — só trocar o áudio"
+        description: "Substitui o áudio sem mover a boca. Pronto em segundos."
+    description: >
+      Informar ao Wil o tempo estimado de lipsync antes de confirmar.
+      Lipsync processa em 480p em chunks de 60s. Pode rodar overnight.
+
+  - step: 16
+    id: lipsync-agent
+    name: "Lucas Lipsync"
+    agent: lipsync-agent
+    execution: subagent
+    condition: "dublagem != 'nao'"
+    description: >
+      SE lipsync == true:
+        Wav2Lip local com MPS (M4):
+          - Reduz vídeo para 480p antes de processar
+          - Processa em chunks de 60s (retomável se interrompido)
+          - Frame sem rosto detectado → usa última posição conhecida
+          - Concatena chunks no final
+          - Python: ~/venvs/xtts/bin/python3.11
+          - Modelo: ~/Documents/Software/Wav2Lip/checkpoints/wav2lip_gan.pth
+          - Face detector: ~/Documents/Software/Wav2Lip/face_detection/detection/sfd/s3fd.pth
+
+      SE lipsync == false:
+        ffmpeg troca apenas o áudio (c:v copy), mantendo qualidade original.
+          ffmpeg -i video-editado.mp4 -i dubbed-{lang}.wav \
+            -c:v copy -c:a aac -map 0:v:0 -map 1:a:0 -shortest \
+            video-dubbed-{lang}.mp4
+    output: pipeline/output/{run_id}/video-dubbed-{lang}.mp4
+
+  # ─── ENTREGA FINAL ───────────────────────────────────
+
+  - step: 17
+    id: finalizador
+    name: "Finalizador"
+    agent: roteirista
+    execution: inline
+    description: >
+      Consolida todos os arquivos gerados e apresenta o relatório final:
+        - Lista de arquivos entregues com caminho e tamanho
+        - Tempo total de processamento
+        - Sugestão de título e descrição para YouTube (com palavras-chave)
+        - Sugestão de legenda para Instagram/TikTok (com emojis e hashtags)
+        - Hashtags recomendadas por plataforma
+    output: pipeline/output/{run_id}/entrega-final.md

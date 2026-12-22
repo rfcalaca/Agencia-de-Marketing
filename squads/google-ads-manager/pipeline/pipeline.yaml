@@ -1,0 +1,48 @@
+name: "Google Ads Manager Pipeline"
+squad: google-ads-manager
+version: "1.0.0"
+
+# Pipeline de Análise (rodar para relatório + Telegram)
+steps:
+  - id: step-01-fetch-data
+    file: steps/step-01-fetch-data.md
+    description: "André Auditor coleta dados de todas as contas Google Ads"
+
+  - id: step-02-checkpoint-contas
+    file: steps/step-02-checkpoint-contas.md
+    type: checkpoint
+    description: "Revisar contas encontradas e confirmar período de análise"
+
+  - id: step-03-analyze-report
+    file: steps/step-03-analyze-report.md
+    description: "Bruno BI analisa performance e gera relatório completo"
+
+  - id: step-04-checkpoint-aprovacao
+    file: steps/step-04-checkpoint-aprovacao.md
+    type: checkpoint
+    description: "Revisar relatório antes de enviar pelo Telegram"
+
+  - id: step-05-send-telegram
+    file: steps/step-05-send-telegram.md
+    description: "Tiago Telegram envia relatório resumido"
+
+checkpoints:
+  - step-02-checkpoint-contas
+  - step-04-checkpoint-aprovacao
+
+# Pipeline de Comando (rodar quando usuário enviar um comando)
+# Invocar com: /agency run google-ads-manager --mode command
+command_pipeline:
+  steps:
+    - id: step-06-checkpoint-comando
+      file: steps/step-06-checkpoint-comando.md
+      type: checkpoint
+      description: "Receber e validar comando do usuário"
+
+    - id: step-07-execute-command
+      file: steps/step-07-execute-command.md
+      description: "Carlos Comandos executa a ação na API"
+
+    - id: step-08-confirm-command
+      file: steps/step-08-confirm-command.md
+      description: "Tiago Telegram confirma execução ao Wil"

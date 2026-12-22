@@ -1,0 +1,135 @@
+name: conteudo-ia-wil
+display_name: "Criação de Carrossel"
+description: >
+  Squad de produção de conteúdo semanal sobre Inteligência Artificial para empreendedores.
+  Produz carrosséis e Reels para Instagram — incluindo geração das imagens dos slides via HTML/CSS.
+  Tom: acessível, inspirador, baseado em experiência real como fundador.
+version: "1.3.0"
+created: "2026-03-29"
+updated: "2026-04-02"
+performance_mode: economico
+
+skills:
+  - telegram-notify
+
+output:
+  versioned: true
+  folder_pattern: "{YYYY-MM-DD}_{HH-MM}_{slug}"
+  base_dir: pipeline/output
+  # Cada run cria: pipeline/output/2026-04-03_09-00_openclaw-vs-paperclip/
+  # Dentro: slides/instagram/, slides/youtube/, images/instagram/, images/youtube/, short-{tema}.mp4, carrossel-{tema}.md, publish-report.md
+
+creator:
+  name: Wil
+  type: personal_brand
+  niche: Inteligência Artificial aplicada a negócios
+  platforms:
+    - instagram
+  tone: acessível e inspirador
+  audience: empreendedores e founders brasileiros
+
+formats:
+  - instagram-feed
+  - instagram-reels
+
+investigation:
+  enriched: true
+  profiles_analyzed: 6
+  date: "2026-03-29"
+  dir: squads/conteudo-ia-wil/_investigations
+
+pipeline:
+  - step: 1
+    id: checkpoint-video-fonte
+    name: "Vídeo Fonte"
+    type: checkpoint
+    options:
+      - label: "URL do YouTube"
+        description: "Fornecer uma URL de vídeo — o Estrategista transcreve e usa como base"
+      - label: "Buscar nas referências"
+        description: "O Estrategista analisa os 3 últimos vídeos de cada perfil de referência e sugere 5 temas para escolher"
+      - label: "Pular"
+        description: "Criar a pauta sem vídeo fonte, baseado no backlog e tendências"
+    description: "Wil escolhe como fornecer o tema da semana: URL de vídeo, busca nas referências, ou sem fonte"
+
+  - step: 2
+    id: estrategista
+    name: "Estrategista de Conteúdo"
+    agent: estrategista
+    execution: inline
+    description: "Se há URL de vídeo: transcreve via yt-dlp + whisper. Se modo referências: busca os 3 últimos vídeos de cada perfil de referência, sugere 5 temas, transcreve o vídeo origem do tema escolhido. Depois planeja a pauta."
+    output: pipeline/data/pauta-semanal.md
+
+  - step: 3
+    id: checkpoint-pauta
+    name: "Aprovação da Pauta"
+    type: checkpoint
+    description: "Wil aprova, ajusta ou rejeita a pauta antes da produção começar"
+
+  - step: 4
+    id: pesquisador
+    name: "Pesquisador"
+    agent: pesquisador
+    execution: subagent
+    description: "Pesquisa o tema aprovado: dados, exemplos reais, tendências, vocabulário do nicho"
+    output: pipeline/data/research-brief.md
+
+  - step: 5
+    id: hookwriter
+    name: "Hook Writer"
+    agent: hookwriter
+    execution: inline
+    description: "Cria 2 opções de hook/título para cada formato (carrossel, reel)"
+    output: pipeline/data/hooks.md
+
+  - step: 6
+    id: checkpoint-hooks
+    name: "Seleção de Hooks"
+    type: checkpoint
+    description: "Wil escolhe os hooks preferidos para cada formato"
+
+  - step: 7
+    id: redator-instagram
+    name: "Redator Instagram"
+    agent: redator-instagram
+    execution: inline
+    description: "Produz o carrossel completo (slides IG + slide YT-CTA + caption)"
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/
+
+  - step: 8
+    id: designer-carrossel
+    name: "Designer de Carrossel"
+    agent: designer-carrossel
+    execution: inline
+    description: "Gera HTML/CSS de cada slide (IG e YT-CTA), renderiza via Playwright e exporta PNGs"
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/images/instagram/
+
+  - step: 9
+    id: video-composer
+    name: "Video Composer"
+    agent: video-composer
+    execution: inline
+    description: "Transforma os slides YouTube PNG em vídeo .mp4 de 15-30s para YouTube Shorts, com CTA de canal e música de fundo"
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/short-{tema}.mp4
+
+  - step: 10
+    id: revisor
+    name: "Revisor de Qualidade"
+    agent: revisor
+    execution: inline
+    description: "Revisa todos os conteúdos produzidos contra critérios de qualidade definidos"
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/review-report.md
+
+  - step: 11
+    id: checkpoint-final
+    name: "Aprovação Final"
+    type: checkpoint
+    description: "Wil revisa todos os conteúdos aprovados e dá sinal verde para publicação"
+
+  - step: 12
+    id: publicador-instagram
+    name: "Publicador Multicanal"
+    agent: publicador-instagram
+    execution: inline
+    description: "Publica ou agenda o carrossel no Instagram, Facebook, LinkedIn e TikTok, e o Short no YouTube, via API do upload-post.com"
+    output: pipeline/output/{YYYY-MM-DD_HH-MM_slug}/publish-report.md

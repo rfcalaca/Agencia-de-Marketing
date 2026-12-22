@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agência de Marketing Digital Dashboard</title>
+<style>
+/* ── Reset & Base ──────────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  --bg-primary: #0d0d12;
+  --bg-secondary: #14141c;
+  --bg-card: #1a1a26;
+  --bg-card-hover: #1f1f2e;
+  --bg-sidebar: #101018;
+  --bg-desk: #1e1e2d;
+  --bg-desk-active: #252540;
+  --border: #2a2a3e;
+  --border-light: #33334d;
+  --text-primary: #e8e6f0;
+  --text-secondary: #8888a8;
+  --text-muted: #555570;
+  --accent-cyan: #00d4ff;
+  --accent-green: #4ade80;
+  --accent-amber: #facc15;
+  --accent-red: #ef4444;
+  --accent-purple: #a78bfa;
+  --accent-gold: #c9a227;
+  --glow-cyan: rgba(0, 212, 255, 0.15);
+  --glow-green: rgba(74, 222, 128, 0.12);
+  --glow-amber: rgba(250, 204, 21, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.08);
+}
+
+html, body {
+  height: 100%; width: 100%; overflow: hidden;
+  font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  background: var(--bg-primary); color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  image-rendering: pixelated;
+}
+
+/* ── Layout ────────────────────────────────────────────────────── */
+.app { display:flex; flex-direction:column; height:100%; width:100% }
+
+/* ── Header ────────────────────────────────────────────────────── */
+.header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 20px; height:48px; min-height:48px;
+  background:var(--bg-sidebar); border-bottom:1px solid var(--border);
+  z-index:100; flex-shrink:0;
+}
+.header-brand { display:flex; align-items:center; gap:10px }
+.header-logo { font-size:13px; font-weight:800; letter-spacing:2px; color:var(--accent-cyan); text-transform:uppercase }
+.header-title { font-size:11px; color:var(--text-muted); letter-spacing:1px }
+.header-right { display:flex; align-items:center; gap:16px }
+.view-toggle { display:flex; gap:4px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xs); padding:3px }
+.view-btn { padding:5px 16px; border:none; border-radius:4px; font-size:12px; font-weight:600; font-family:inherit; cursor:pointer; background:transparent; color:var(--text-primary); transition:all 0.15s; letter-spacing:0.5px }
+.view-btn:hover { color:#fff; background:rgba(255,255,255,0.07) }
+.view-btn.active { background:var(--accent-cyan); color:#000; }
+.refresh-status { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-primary) }
+.status-dot { width:7px; height:7px; border-radius:50%; background:var(--accent-green); animation:pulse 3s infinite }
+
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+
+/* ── Body ──────────────────────────────────────────────────────── */
+.body { display:flex; flex:1; overflow:hidden }
+
+/* ── Sidebar ───────────────────────────────────────────────────── */
+.sidebar {
+  width:260px; min-width:260px;
+  background:var(--bg-sidebar); border-right:1px solid var(--border);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.sidebar-section { padding:12px 16px 6px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted) }
+.metrics-mini { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:6px 12px 8px }
+.metric-mini { display:flex; flex-direction:column; gap:2px; padding:8px 10px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xs) }
+.metric-mini .metric-value { font-size:16px; font-weight:700; color:var(--accent-cyan) }
+.metric-mini .metric-label { font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px }
+.squad-list { flex:1; overflow-y:auto; padding:8px 0 }
+.squad-list::-webkit-scrollbar { width:4px }
+.squad-list::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px }
+
+.squad-card {
+  display:flex; align-items:center; gap:10px; width:100%;
+  padding:12px 16px; border:none; border-left:3px solid transparent;
+  background:transparent; color:var(--text-primary); cursor:pointer;
+  text-align:left; font-size:12px; font-family:inherit; transition:all 0.15s;
+}
+.squad-card:hover { background:var(--bg-card) }
+.squad-card.selected { border-left-color:var(--accent-cyan); background:var(--bg-card) }
+.squad-card.inactive { color:var(--text-muted) }
+.squad-card-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500 }
+.squad-card-step { font-size:10px; color:var(--text-muted) }
+
+/* Status Badge */
+.badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:10px; font-size:10px; font-weight:600; letter-spacing:0.3px; white-space:nowrap }
+.badge-running { background:rgba(0,212,255,0.12); color:var(--accent-cyan); border:1px solid rgba(0,212,255,0.25) }
+.badge-done, .badge-completed { background:rgba(74,222,128,0.1); color:var(--accent-green); border:1px solid rgba(74,222,128,0.2) }
+.badge-idle { background:rgba(136,136,168,0.1); color:var(--text-secondary); border:1px solid var(--border) }
+.badge-error { background:rgba(239,68,68,0.1); color:var(--accent-red); border:1px solid rgba(239,68,68,0.2) }
+.badge-inactive { background:rgba(85,85,112,0.1); color:var(--text-muted); border:1px solid var(--border) }
+.badge-working { background:rgba(250,204,21,0.1); color:var(--accent-amber); border:1px solid rgba(250,204,21,0.2) }
+.badge-checkpoint { background:rgba(167,139,250,0.1); color:var(--accent-purple); border:1px solid rgba(167,139,250,0.2) }
+.badge-dot { width:6px; height:6px; border-radius:50% }
+.badge-running .badge-dot { background:var(--accent-cyan); animation:pulse 2s infinite }
+.badge-done .badge-dot, .badge-completed .badge-dot { background:var(--accent-green) }
+.badge-idle .badge-dot { background:var(--text-muted) }
+.badge-error .badge-dot { background:var(--accent-red); animation:pulse 1s infinite }
+.badge-working .badge-dot { background:var(--accent-amber); animation:pulse 1.5s infinite }
+.badge-checkpoint .badge-dot { background:var(--accent-purple) }
+.badge-inactive .badge-dot { background:var(--text-muted) }
+
+/* ── Main Content ──────────────────────────────────────────────── */
+.main { flex:1; overflow:hidden; position:relative }
+
+.view { position:absolute; inset:0; overflow-y:auto; padding:20px; display:none }
+.view.active { display:block }
+.view::-webkit-scrollbar { width:6px }
+.view::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px }
+
+/* Empty state */
+.empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; gap:12px; color:var(--text-muted) }
+.empty-icon { font-size:48px }
+
+/* ── Office Header ─────────────────────────────────────────────── */
+.office-header {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  padding:20px 24px; background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); margin-bottom:12px; gap:16px;
+}
+.office-squad-name { font-size:20px; font-weight:700; margin-bottom:6px; color:var(--text-primary) }
+.office-squad-desc { font-size:12px; color:var(--text-secondary); max-width:560px; line-height:1.6 }
+.office-squad-meta {
+  display:flex; align-items:center; gap:10px; font-size:12px;
+  color:var(--text-primary); flex-wrap:wrap; margin-top:10px;
+  background:var(--bg-secondary); border:1px solid var(--border);
+  border-radius:var(--radius-xs); padding:8px 12px;
+}
+.office-squad-meta span { color:var(--text-secondary) }
+.office-squad-meta .badge { font-size:11px }
+
+/* ── Pipeline ──────────────────────────────────────────────────── */
+.pipeline-wrap {
+  position:relative; background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); margin-bottom:12px;
+  min-height:80px; padding:16px;
+  overflow-x:auto; overflow-y:visible;
+}
+.pipeline-wrap::-webkit-scrollbar { height:4px }
+.pipeline-wrap::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px }
+.pipeline-bar {
+  display:inline-flex; align-items:center;
+  white-space:nowrap; min-width:100%;
+  padding-bottom:4px;
+}
+.pipeline-step {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  min-width:80px; position:relative;
+}
+.pipeline-step-num {
+  width:32px; height:32px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700;
+  border:2px solid var(--border); background:var(--bg-primary);
+  color:var(--text-muted); transition:all 0.2s;
+}
+.pipeline-step-name { font-size:9px; color:var(--text-muted); text-align:center; max-width:80px; white-space:normal; line-height:1.3 }
+.pipeline-step.completed .pipeline-step-num { border-color:var(--accent-green); color:var(--accent-green); background:rgba(74,222,128,0.08) }
+.pipeline-step.completed .pipeline-step-name { color:var(--accent-green) }
+.pipeline-step.active .pipeline-step-num { border-color:var(--accent-cyan); color:#000; background:var(--accent-cyan); box-shadow:0 0 12px rgba(0,212,255,0.4) }
+.pipeline-step.active .pipeline-step-name { color:var(--accent-cyan); font-weight:700 }
+.pipeline-connector { width:40px; height:2px; background:var(--border); margin:0 4px; flex-shrink:0; align-self:flex-start; margin-top:15px }
+.pipeline-connector.done { background:var(--accent-green) }
+
+/* ── Handoff Banner ────────────────────────────────────────────── */
+.handoff-banner {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 16px; background:rgba(0,212,255,0.06); border:1px solid rgba(0,212,255,0.15);
+  border-radius:var(--radius-sm); margin-bottom:12px; font-size:12px; overflow:hidden;
+}
+.handoff-from { font-weight:700; color:var(--accent-cyan) }
+.handoff-arrow { color:var(--text-muted) }
+.handoff-to { font-weight:700; color:var(--accent-green) }
+.handoff-msg { color:var(--text-secondary); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+
+/* ── Agent Desks (Office view) ─────────────────────────────────── */
+.desks-section { margin-bottom:12px }
+.desks-title { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-bottom:12px }
+.desks-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:10px }
+.desk-card {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:14px 16px; transition:all 0.2s; display:flex; flex-direction:column; gap:6px;
+}
+.desk-card:hover { border-color:var(--border-light); transform:translateY(-1px); box-shadow:var(--shadow) }
+.desk-card.desk-done { border-color:rgba(74,222,128,0.25) }
+.desk-card.desk-running { border-color:rgba(0,212,255,0.25) }
+.desk-card.desk-working { border-color:rgba(250,204,21,0.25) }
+.desk-card.desk-error { border-color:rgba(239,68,68,0.25) }
+.desk-card-icon { font-size:22px }
+.desk-card-name { font-size:12px; font-weight:600; color:var(--text-primary) }
+.desk-card-status { display:inline-flex; align-items:center; gap:4px; font-size:10px }
+.desk-card-status .badge-dot { width:6px; height:6px; border-radius:50% }
+.desk-card-pos { font-size:9px; color:var(--text-muted); margin-top:2px }
+
+/* ── Runs ──────────────────────────────────────────────────────── */
+.runs-section { margin-top:8px }
+.runs-title { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-bottom:12px }
+.runs-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:10px }
+.run-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; cursor:pointer; transition:all 0.2s }
+.run-card:hover { border-color:var(--border-light); transform:translateY(-1px); box-shadow:var(--shadow) }
+.run-card.expanded { grid-column:1/-1; border-color:var(--accent-cyan); cursor:default }
+.run-card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px }
+.run-card-date { font-size:12px; font-weight:600 }
+.run-card-artifacts { font-size:10px; color:var(--text-muted) }
+.run-artifacts-list { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px }
+.run-artifact-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; background:var(--bg-desk); border:1px solid var(--border); border-radius:12px; font-size:10px; color:var(--text-secondary); cursor:pointer; transition:all 0.15s; text-decoration:none }
+.run-artifact-chip:hover { border-color:var(--accent-cyan); color:var(--accent-cyan) }
+.run-artifact-more { display:inline-flex; align-items:center; padding:3px 10px; background:var(--accent-cyan); border-radius:12px; font-size:10px; color:#000; font-weight:700; cursor:pointer }
+.run-artifact-more:hover { background:#00bbdd }
+.run-card-collapse { display:inline-flex; align-items:center; padding:3px 10px; background:var(--bg-desk); border:1px solid var(--border); border-radius:12px; font-size:10px; color:var(--text-muted); cursor:pointer }
+.run-artifacts-empty { font-size:10px; color:var(--text-muted) }
+
+/* ── Data View ─────────────────────────────────────────────────── */
+.data-filters { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap }
+.data-search { flex:1; min-width:200px; padding:8px 12px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xs); color:var(--text-primary); font-size:12px; font-family:inherit; outline:none }
+.data-search:focus { border-color:var(--accent-cyan) }
+.data-filter-select { padding:8px 12px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xs); color:var(--text-primary); font-size:12px; font-family:inherit; outline:none; cursor:pointer }
+.data-filter-select:focus { border-color:var(--accent-cyan) }
+.data-results { font-size:11px; color:var(--text-muted); align-self:center }
+.data-table { width:100%; border-collapse:collapse }
+.data-table th { padding:10px 12px; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); border-bottom:2px solid var(--border); cursor:pointer; white-space:nowrap; user-select:none }
+.data-table th:hover { color:var(--text-primary) }
+.data-table td { padding:10px 12px; font-size:12px; border-bottom:1px solid var(--border) }
+.data-table tr:hover td { background:var(--bg-card) }
+
+/* ── Office 3D Scene ───────────────────────────────────────────── */
+#sceneView {
+  padding:0; overflow:hidden;
+  background: #0a0a10;
+}
+.office-scene-container {
+  width:100%; height:100%;
+  overflow:auto;
+}
+.office-scene-container::-webkit-scrollbar { width:6px; height:6px }
+.office-scene-container::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px }
+
+.office-wall {
+  min-width:100%;
+  background: linear-gradient(180deg, #16142a 0%, #1a1835 55%, #1e1c38 100%);
+  position:relative; padding-bottom:20px;
+}
+
+/* Wall decorations */
+.office-wall-deco {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  padding:14px 40px 0; pointer-events:none;
+}
+.office-window {
+  width:90px; height:60px;
+  background:linear-gradient(180deg,#0a1628 0%,#0d1f3c 60%,#1a2e50 100%);
+  border:3px solid #2a2850; border-radius:4px; position:relative;
+  box-shadow:0 0 20px rgba(0,50,100,0.3), inset 0 0 15px rgba(0,100,200,0.1);
+}
+.office-window::before {
+  content:''; position:absolute; inset:4px;
+  background:linear-gradient(135deg, rgba(100,180,255,0.05) 0%, transparent 60%);
+  border-right:1px solid rgba(100,180,255,0.1);
+}
+.office-window::after {
+  content:''; position:absolute; width:1px; top:4px; bottom:4px; left:50%; background:rgba(100,180,255,0.15);
+}
+.office-clock {
+  font-size:13px; font-weight:800; color:#7070a0; letter-spacing:2px;
+  padding:6px 12px; border:2px solid #2a2850; border-radius:4px;
+  background:#12101e; align-self:center;
+}
+.office-sign {
+  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:2px;
+  color:#5555aa; background:#0e0c1c; border:2px solid #2a2850;
+  padding:4px 14px; border-radius:3px; align-self:center;
+  max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+/* Floor */
+.office-floor {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, transparent 1px, transparent 40px, rgba(255,255,255,0.015) 41px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, transparent 1px, transparent 40px, rgba(255,255,255,0.015) 41px),
+    #121020;
+  padding:24px 40px 32px;
+  min-height:300px;
+}
+
+/* Grid of desks */
+.office-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 160px);
+  grid-auto-rows:220px;
+  gap:32px 48px;
+  justify-content:center;
+}
+
+/* Individual desk unit */
+.office-desk {
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; cursor:pointer;
+  transition:transform 0.2s;
+}
+.office-desk:hover { transform:translateY(-4px) }
+.office-desk:hover .office-desk-artifacts { opacity:1; pointer-events:all; transform:translateY(0) }
+
+/* Nameplate above desk */
+.office-nameplate {
+  font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:1px; color:var(--text-primary);
+  background:#1a1930; border:2px solid #2e2d4a;
+  padding:3px 10px; border-radius:3px;
+  margin-bottom:8px; text-align:center;
+  max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+/* Monitor */
+.office-monitor {
+  width:84px; height:56px;
+  background:#080810;
+  border:3px solid #2e2d4a;
+  border-radius:4px 4px 2px 2px;
+  position:relative;
+  display:flex; align-items:center; justify-content:center;
+  overflow:visible;
+  transition:border-color 0.3s, box-shadow 0.3s;
+  flex-shrink:0;
+}
+.office-monitor-screen {
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  position:relative; overflow:hidden;
+  border-radius:2px;
+}
+.office-monitor-screen::after {
+  content:''; position:absolute; inset:0;
+  background: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px);
+  pointer-events:none; border-radius:2px;
+}
+/* Monitor stand */
+.office-monitor::after {
+  content:''; position:absolute; bottom:-9px; left:50%;
+  transform:translateX(-50%);
+  width:10px; height:9px;
+  background:#2e2d4a;
+  clip-path:polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+
+/* Monitor glow by status */
+.office-monitor.glow-working {
+  border-color:var(--accent-cyan);
+  box-shadow:0 0 20px rgba(0,212,255,0.4), 0 0 50px rgba(0,212,255,0.15), inset 0 0 10px rgba(0,212,255,0.1);
+  animation:monitor-pulse-cyan 2s ease-in-out infinite;
+}
+.office-monitor.glow-done {
+  border-color:var(--accent-green);
+  box-shadow:0 0 15px rgba(74,222,128,0.3), inset 0 0 8px rgba(74,222,128,0.08);
+}
+.office-monitor.glow-checkpoint {
+  border-color:var(--accent-amber);
+  box-shadow:0 0 15px rgba(250,204,21,0.3), inset 0 0 8px rgba(250,204,21,0.08);
+}
+.office-monitor.glow-error {
+  border-color:var(--accent-red);
+  box-shadow:0 0 15px rgba(239,68,68,0.3);
+  animation:monitor-pulse-red 1s ease-in-out infinite;
+}
+.office-monitor.glow-idle { border-color:#2e2d4a; box-shadow:none }
+
+@keyframes monitor-pulse-cyan {
+  0%,100%{box-shadow:0 0 20px rgba(0,212,255,0.4),0 0 50px rgba(0,212,255,0.15),inset 0 0 10px rgba(0,212,255,0.1)}
+  50%{box-shadow:0 0 35px rgba(0,212,255,0.6),0 0 70px rgba(0,212,255,0.25),inset 0 0 18px rgba(0,212,255,0.15)}
+}
+@keyframes monitor-pulse-red {
+  0%,100%{box-shadow:0 0 15px rgba(239,68,68,0.3)}
+  50%{box-shadow:0 0 28px rgba(239,68,68,0.55)}
+}
+
+/* CSS Pixel-art avatar */
+.office-avatar {
+  width:28px; height:34px; margin-top:14px;
+  position:relative; image-rendering:pixelated; flex-shrink:0;
+}
+/* Head */
+.office-avatar::before {
+  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:14px; height:14px;
+  background:var(--avatar-skin, #c4a882);
+  border-radius:3px;
+  box-shadow:
+    0 -3px 0 0 var(--avatar-hair, #4a3a2a),
+    -1px -3px 0 0 var(--avatar-hair, #4a3a2a),
+    1px -3px 0 0 var(--avatar-hair, #4a3a2a),
+    -2px -2px 0 0 var(--avatar-hair, #4a3a2a),
+    2px -2px 0 0 var(--avatar-hair, #4a3a2a),
+    -3px -1px 0 0 var(--avatar-hair, #4a3a2a),
+    3px -1px 0 0 var(--avatar-hair, #4a3a2a);
+}
+/* Body */
+.office-avatar::after {
+  content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:16px; height:18px;
+  background:var(--avatar-shirt, #6655aa);
+  border-radius:2px 2px 0 0;
+  box-shadow:
+    -5px 2px 0 0 var(--avatar-skin, #c4a882),
+    5px 2px 0 0 var(--avatar-skin, #c4a882),
+    -5px 6px 0 0 var(--avatar-skin, #c4a882),
+    5px 6px 0 0 var(--avatar-skin, #c4a882),
+    -2px 18px 0 0 var(--avatar-pants, #2a2a4a),
+    2px 18px 0 0 var(--avatar-pants, #2a2a4a);
+}
+
+/* Desk table */
+.office-desk-front {
+  width:140px; height:14px;
+  background:linear-gradient(180deg,#3a3460 0%,#2a2450 100%);
+  border-radius:3px; margin-top:4px; flex-shrink:0;
+  position:relative;
+}
+.office-desk-front::before {
+  content:''; position:absolute; bottom:-16px; left:10%;
+  width:80%; height:16px;
+  background:#1e1c38;
+  clip-path:polygon(5% 0%,95% 0%,90% 100%,10% 100%);
+}
+
+/* Status badge under desk */
+.office-agent-meta {
+  margin-top:16px; display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.office-agent-badge {
+  font-size:9px; font-weight:600; padding:2px 8px; border-radius:8px;
+  display:inline-flex; align-items:center; gap:3px;
+}
+.office-agent-link {
+  font-size:9px; color:var(--accent-cyan); text-decoration:none; max-width:140px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  opacity:0.8;
+}
+.office-agent-link:hover { opacity:1; text-decoration:underline }
+
+/* Hover artifact popup */
+.office-desk-artifacts {
+  position:absolute; bottom:100%; left:50%; transform:translateX(-50%) translateY(8px);
+  background:#1a1830; border:1px solid var(--border-light); border-radius:var(--radius-xs);
+  padding:8px 10px; min-width:180px; max-width:250px;
+  opacity:0; pointer-events:none;
+  transition:opacity 0.2s, transform 0.2s;
+  z-index:50; box-shadow:var(--shadow);
+}
+.office-desk-artifacts-title { font-size:9px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px }
+.office-desk-artifact-link { display:block; font-size:10px; color:var(--text-secondary); text-decoration:none; padding:2px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.office-desk-artifact-link:hover { color:var(--accent-cyan) }
+
+/* Handoff overlay in scene */
+.scene-handoff {
+  margin:0 40px 20px; padding:10px 16px;
+  background:rgba(0,212,255,0.06); border:1px solid rgba(0,212,255,0.2);
+  border-radius:var(--radius-xs); font-size:11px;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+
+/* Scene empty */
+.scene-empty {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:100%; gap:16px; color:var(--text-muted); text-align:center;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+.footer {
+  height:32px; min-height:32px; padding:0 16px;
+  background:var(--bg-sidebar); border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:10px; color:var(--text-muted); flex-shrink:0;
+}
+
+/* ── Run Modal ──────────────────────────────────────────────── */
+.run-modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:200;
+  display:flex; align-items:center; justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.run-modal-overlay.hidden { display:none }
+.run-modal {
+  background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:var(--radius); padding:28px 32px; min-width:420px; max-width:560px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.run-modal-title { font-size:16px; font-weight:700; margin-bottom:4px }
+.run-modal-sub { font-size:12px; color:var(--text-secondary); margin-bottom:20px }
+.run-squad-list { display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto; margin-bottom:20px }
+.run-squad-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 14px; background:var(--bg-secondary); border:1px solid var(--border);
+  border-radius:var(--radius-sm); cursor:pointer; transition:all 0.15s;
+}
+.run-squad-item:hover { border-color:var(--accent-cyan); background:var(--bg-card-hover) }
+.run-squad-item.running { border-color:rgba(0,212,255,0.4); opacity:0.7; cursor:default }
+.run-squad-name { font-size:13px; font-weight:600 }
+.run-squad-meta { font-size:10px; color:var(--text-muted) }
+.run-modal-actions { display:flex; justify-content:flex-end; gap:10px }
+.run-modal-cancel { padding:8px 18px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-xs); color:var(--text-secondary); font-size:12px; font-family:inherit; cursor:pointer }
+.run-modal-cancel:hover { border-color:var(--border-light); color:var(--text-primary) }
+
+/* ── Active Run Panel ───────────────────────────────────────── */
+.active-runs-panel {
+  position:fixed; bottom:32px; right:16px; width:520px;
+  background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:var(--radius); box-shadow:0 8px 40px rgba(0,0,0,0.5);
+  z-index:150; display:flex; flex-direction:column; max-height:500px;
+}
+.active-runs-panel.hidden { display:none }
+.active-runs-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; border-bottom:1px solid var(--border); flex-shrink:0;
+}
+.active-runs-title { font-size:12px; font-weight:700; color:var(--accent-cyan) }
+.active-runs-close { background:none; border:none; color:var(--text-muted); font-size:16px; cursor:pointer; padding:0 4px; line-height:1 }
+.active-runs-close:hover { color:var(--text-primary) }
+.active-runs-list { flex:1; overflow-y:auto; padding:8px }
+.active-run-item { margin-bottom:8px; border:1px solid var(--border); border-radius:var(--radius-xs); overflow:hidden }
+.active-run-item-header {
+  display:flex; align-items:center; gap:8px; padding:8px 12px;
+  background:var(--bg-secondary); cursor:pointer; user-select:none;
+}
+.active-run-squad { font-size:12px; font-weight:600; flex:1 }
+.active-run-status { font-size:10px; color:var(--text-muted) }
+.active-run-stop { padding:3px 10px; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); border-radius:8px; font-size:10px; color:var(--accent-red); font-family:inherit; cursor:pointer }
+.active-run-stop:hover { background:rgba(239,68,68,0.25) }
+.active-run-log {
+  font-family:'SF Mono','JetBrains Mono',monospace; font-size:10px;
+  background:#060610; color:#aaaacc; padding:10px 12px;
+  max-height:180px; overflow-y:auto; white-space:pre-wrap; word-break:break-all;
+  display:block;
+}
+.active-run-input-row {
+  display:flex; gap:6px; padding:8px 10px; border-top:1px solid var(--border);
+  background:var(--bg-secondary);
+}
+.active-run-input {
+  flex:1; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xs);
+  color:var(--text-primary); font-family:inherit; font-size:11px; padding:5px 8px; outline:none;
+}
+.active-run-input:focus { border-color:var(--accent-cyan) }
+.active-run-send {
+  padding:4px 12px; background:var(--accent-cyan); border:none; border-radius:var(--radius-xs);
+  color:#000; font-size:11px; font-weight:700; font-family:inherit; cursor:pointer;
+}
+.active-run-send:hover { opacity:0.85 }
+
+/* ── Activity Feed ──────────────────────────────────────── */
+.activity-feed {
+  margin-top: 12px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.activity-feed-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px; border-bottom: 1px solid var(--border);
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.2px; color: var(--accent-cyan);
+}
+.activity-feed-header-right { display:flex; align-items:center; gap:10px; font-size: 10px; color: var(--text-muted); font-weight: 400; text-transform: none; letter-spacing: 0 }
+.activity-stop-btn {
+  padding: 3px 10px; background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.35); border-radius: 6px;
+  color: var(--accent-red); font-size: 10px; font-weight: 700;
+  font-family: inherit; cursor: pointer; letter-spacing: 0.5px;
+}
+.activity-stop-btn:hover { background: rgba(239,68,68,0.22) }
+.activity-feed-body {
+  height: 200px; overflow-y: auto;
+  padding: 6px 0; font-size: 11px;
+  font-family: 'SF Mono','JetBrains Mono',monospace;
+}
+.activity-feed-body::-webkit-scrollbar { width: 4px }
+.activity-feed-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px }
+.activity-entry {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 3px 14px; line-height: 1.4;
+}
+.activity-entry:hover { background: rgba(255,255,255,0.02) }
+.activity-ts { color: var(--text-muted); flex-shrink: 0; font-size: 10px; min-width: 64px; padding-top: 1px }
+.activity-agent { flex-shrink: 0; font-weight: 700; font-size: 10px; min-width: 80px; padding-top: 1px }
+.activity-msg { color: var(--text-primary); flex: 1; word-break: break-word }
+.activity-empty { padding: 20px 14px; color: var(--text-muted); font-size: 11px; text-align: center }
+
+/* ── Checkpoint inline no feed ───────────────────────────── */
+.activity-checkpoint {
+  margin: 8px 14px; padding: 12px 14px;
+  background: rgba(167,139,250,0.08);
+  border: 1px solid rgba(167,139,250,0.3);
+  border-radius: var(--radius-sm);
+}
+.activity-checkpoint-header {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--accent-purple);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.activity-checkpoint-q {
+  font-size: 12px; color: var(--text-primary); margin-bottom: 10px;
+  padding: 8px 10px; background: rgba(0,0,0,0.2);
+  border-left: 3px solid var(--accent-purple); border-radius: 4px;
+  line-height: 1.5;
+}
+.activity-checkpoint-options { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px }
+.activity-checkpoint-opt {
+  padding: 7px 12px; background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); border-radius: var(--radius-xs);
+  color: var(--text-primary); font-family: inherit; font-size: 11px;
+  cursor: pointer; text-align: left; transition: all 0.15s; width: 100%;
+}
+.activity-checkpoint-opt:hover { border-color: var(--accent-purple); background: rgba(167,139,250,0.1) }
+.activity-checkpoint-opt-desc { font-size: 10px; color: var(--text-muted); margin-top: 2px }
+.activity-checkpoint-row {
+  display: flex; gap: 6px; margin-top: 6px;
+}
+.activity-checkpoint-input {
+  flex: 1; background: rgba(0,0,0,0.25); border: 1px solid var(--border);
+  border-radius: var(--radius-xs); color: var(--text-primary);
+  font-family: inherit; font-size: 11px; padding: 6px 10px; outline: none;
+}
+.activity-checkpoint-input:focus { border-color: var(--accent-purple) }
+.activity-checkpoint-send {
+  padding: 6px 14px; background: var(--accent-purple); border: none;
+  border-radius: var(--radius-xs); color: #fff; font-family: inherit;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.activity-checkpoint-send:hover { background: #9370e8 }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="header-logo">Agência de Marketing Digital</span>
+      <span class="header-title">Dashboard</span>
+    </div>
+    <div class="header-right">
+      <div class="view-toggle">
+        <button class="view-btn" data-view="scene">Office 3D</button>
+        <button class="view-btn active" data-view="office">Office</button>
+        <button class="view-btn" data-view="data">Dados</button>
+      </div>
+      <div class="refresh-status">
+        <span id="refreshLabel">auto-refresh 5s</span>
+        <span class="status-dot"></span>
+      </div>
+      <div id="loadStatus" style="font-size:11px;color:var(--text-primary)"></div>
+      <button id="openRunModal" style="padding:5px 14px;background:var(--accent-cyan);border:none;border-radius:var(--radius-xs);color:#000;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:0.5px">▶ Run</button>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div class="body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">Squads</div>
+      <div class="metrics-mini" id="metrics"></div>
+      <div class="squad-list" id="squadList"></div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Office 3D View -->
+      <div class="view" id="sceneView">
+        <div class="office-scene-container" id="sceneContainer">
+          <div class="scene-empty"><span style="font-size:48px">🏢</span><span>Selecione um squad</span></div>
+        </div>
+      </div>
+
+      <!-- Office View -->
+      <div class="view active" id="officeView"></div>
+
+      <!-- Data View -->
+      <div class="view" id="dataView"></div>
+    </main>
+  </div>
+
+  <!-- Run Modal -->
+  <div class="run-modal-overlay hidden" id="runModalOverlay">
+    <div class="run-modal">
+      <div class="run-modal-title">▶ Rodar Squad</div>
+      <div class="run-modal-sub">Selecione o squad para executar agora</div>
+      <div class="run-squad-list" id="runSquadList">Carregando...</div>
+      <div class="run-modal-actions">
+        <button class="run-modal-cancel" id="runModalCancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Runs Panel -->
+  <div class="active-runs-panel hidden" id="activeRunsPanel">
+    <div class="active-runs-header">
+      <span class="active-runs-title">⚡ Runs Ativos</span>
+      <button class="active-runs-close" id="activeRunsClose">×</button>
+    </div>
+    <div class="active-runs-list" id="activeRunsList"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div id="footerLeft"></div>
+    <div id="footerRight"></div>
+  </footer>
+</div>
+
+<script>
+window.__DASHBOARD_DATA__ = null;
+
+(function() {
+  'use strict';
+
+  const DATA_URL = 'index.json';
+  let DATA = window.__DASHBOARD_DATA__;
+  let selectedSquad = null;
+  let currentView = 'office';
+  let sortCol = 'date', sortDir = -1;
+
+  /* ── Utilities ───────────────────────────────────────────────── */
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+
+  function statusClass(s) {
+    if (!s) return 'idle';
+    s = s.toLowerCase();
+    if (s === 'done' || s === 'completed') return 'done';
+    if (s === 'running') return 'running';
+    if (s === 'working') return 'working';
+    if (s === 'checkpoint') return 'checkpoint';
+    if (s === 'error') return 'error';
+    if (s === 'inactive') return 'inactive';
+    return 'idle';
+  }
+  function statusLabel(s) {
+    if (!s) return 'Aguardando';
+    const map = { done:'Concluído', completed:'Concluído', running:'Rodando', working:'Trabalhando', checkpoint:'Checkpoint', error:'Erro', inactive:'Inativo', idle:'Aguardando' };
+    return map[s.toLowerCase()] || s;
+  }
+  function formatDate(d) {
+    if (!d) return '';
+    const dt = new Date(d);
+    if (isNaN(dt)) return d;
+    return dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  }
+  function formatDateShort(d) {
+    if (!d) return '';
+    if (/^\d{2}\/\d{2}$/.test(d)) return d;
+    // folder names like "2026-04-09-183907" → YYYY-MM-DD-HHMMSS
+    const mFolder = d.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/);
+    if (mFolder) return `${mFolder[3]}/${mFolder[2]} ${mFolder[4]}:${mFolder[5]}`;
+    // folder names like "2026-04-08T17:09:..."
+    const dt = new Date(d);
+    if (!isNaN(dt)) return (dt.getMonth()+1).toString().padStart(2,'0')+'/'+dt.getDate().toString().padStart(2,'0')+' '+dt.getHours().toString().padStart(2,'0')+':'+dt.getMinutes().toString().padStart(2,'0');
+    // folder names like "2026-04-08"
+    const m = d.match(/(\d{4}-)?(\d{2})-(\d{2})/);
+    if (m) return m[3]+'/'+m[2];
+    return d.slice(0,10);
+  }
+  function formatSize(b) {
+    if (!b) return '0B';
+    if (b < 1024) return b+'B';
+    if (b < 1048576) return (b/1024).toFixed(1)+'KB';
+    return (b/1048576).toFixed(1)+'MB';
+  }
+  function artifactIcon(t) {
+    const m = { markdown:'📄', data:'📊', video:'🎬', image:'🖼️', web:'🌐', pdf:'📋', text:'📝' };
+    return m[t] || '📎';
+  }
+
+  // Deterministic color palette from agent id hash
+  function agentColors(id) {
+    let h = 0;
+    for (let i=0; i<id.length; i++) h = (h*31 + id.charCodeAt(i)) >>> 0;
+    const skins = ['#c4a882','#d4a574','#b8886a','#e8c09a','#a07850'];
+    const shirts = ['#6655aa','#4466cc','#44aa66','#cc6644','#aa44aa','#44aacc','#cc9944'];
+    const hairs  = ['#4a3a2a','#222222','#aa8844','#882222','#444488'];
+    const pants  = ['#2a2a4a','#1a3a5a','#3a2a1a','#1a4a1a'];
+    return {
+      skin:  skins[h % skins.length],
+      shirt: shirts[(h>>3) % shirts.length],
+      hair:  hairs[(h>>6) % hairs.length],
+      pants: pants[(h>>9) % pants.length],
+    };
+  }
+
+  /* ── Data loading ─────────────────────────────────────────────── */
+  function loadData(initial) {
+    if (!initial && DATA) {
+      // Fetch fresh JSON
+      fetch(DATA_URL+'?t='+Date.now())
+        .then(r=>r.json())
+        .then(d => { DATA=d; rerender(); $('#loadStatus').textContent='Atualizado '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) })
+        .catch(()=>{});
+    } else if (DATA) {
+      init();
+    } else {
+      fetch(DATA_URL+'?t='+Date.now())
+        .then(r=>r.json())
+        .then(d => { DATA=d; init(); })
+        .catch(()=>{ $('#loadStatus').textContent='Erro ao carregar dados' });
+    }
+  }
+
+  function init() {
+    $('#loadStatus').textContent = 'Dados carregados';
+    // Auto-select first active squad
+    const active = DATA.squads.find(s=>['running','working','checkpoint'].includes(s.status));
+    selectedSquad = (active || DATA.squads[0])?.code || null;
+    renderAll();
+    // Fast status poll every 5s (state.json — status + step + activity log)
+    setInterval(pollStatus, 5000);
+    setInterval(pollActivityFeed, 5000);
+    pollActivityFeed(); // immediate first load
+    // Full data refresh every 30s (index.json — full re-render)
+    setInterval(()=>loadData(false), 30000);
+  }
+
+  // Fast poll: only updates squad status/step indicators without full re-render
+  function pollStatus() {
+    fetch('/api/status?t='+Date.now())
+      .then(r=>r.json())
+      .then(live => {
+        if (!DATA) return;
+        let changed = false;
+        for (const ls of live.squads) {
+          const sq = DATA.squads.find(s=>s.code===ls.code);
+          if (!sq) continue;
+          if (sq.status !== ls.status || JSON.stringify(sq.currentStep) !== JSON.stringify(ls.step)) {
+            sq.status = ls.status;
+            sq.currentStep = ls.step;
+            changed = true;
+          }
+          // Update agent statuses
+          if (ls.agents && sq.agents) {
+            for (const la of ls.agents) {
+              const ag = sq.agents.find(a=>a.id===la.id);
+              if (ag && ag.status !== la.status) { ag.status = la.status; changed = true; }
+            }
+          }
+          // Inject external runs (started via Claude Code, not dashboard) into activeRunsData
+          const isActive = ['running','working','checkpoint'].includes(ls.status);
+          const alreadyTracked = activeRunsData.some(r => r.squad === ls.code && r.status === 'running');
+          if (isActive && !alreadyTracked) {
+            // Synthetic entry for externally-started runs
+            const syntheticId = 'external-' + ls.code;
+            const existing = activeRunsData.find(r => r.runId === syntheticId);
+            if (!existing) {
+              activeRunsData.push({ runId: syntheticId, squad: ls.code, status: 'running', external: true, startedAt: ls.updatedAt });
+            }
+            changed = true;
+          } else if (!isActive) {
+            // Remove synthetic entry if squad is no longer active
+            const idx = activeRunsData.findIndex(r => r.runId === 'external-' + ls.code);
+            if (idx !== -1) { activeRunsData.splice(idx, 1); changed = true; }
+          }
+        }
+        DATA.activeSquads = live.activeSquads;
+        if (changed) {
+          renderMetrics();
+          renderSquadList();
+          const cpInput2 = document.querySelector('#activityCheckpoint .activity-checkpoint-input');
+          const cpBusy = cpInput2 && (cpInput2.value.trim().length > 0 ||
+            document.activeElement === cpInput2);
+          if (!cpBusy) {
+            if (currentView==='office') renderOfficeView();
+            else if (currentView==='scene') renderSceneView();
+          }
+          renderFooter();
+          renderActiveRuns();
+          $('#loadStatus').textContent = 'Atualizado '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+        }
+      })
+      .catch(()=>{});
+  }
+
+  /* ── Activity Feed ───────────────────────────────────────────── */
+  let activityLog = []; // accumulated log entries for selected squad
+
+  const AGENT_COLORS = ['#5eead4','#93c5fd','#c4b5fd','#fda4af','#fdba74','#86efac','#fde68a','#a5f3fc','#d8b4fe','#f9a8d4'];
+  function agentColor(id) {
+    let h = 0;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) & 0xffff;
+    return AGENT_COLORS[h % AGENT_COLORS.length];
+  }
+  function fmtTs(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch { return iso.slice(11, 19) || ''; }
+  }
+
+  function renderActivityFeed(entries) {
+    const body = document.getElementById('activityFeedBody');
+    const count = document.getElementById('activityCount');
+    if (!body) return;
+    if (!entries || entries.length === 0) {
+      body.innerHTML = '<div class="activity-empty">Aguardando atividade do runner...</div>';
+      if (count) count.textContent = '';
+      return;
+    }
+    if (count) count.textContent = entries.length + ' entradas';
+    const atBottom = body.scrollHeight - body.scrollTop <= body.clientHeight + 30;
+    body.innerHTML = entries.map(e => {
+      const isSystem = !e.agent || e.agent === 'system';
+      const agentHtml = isSystem
+        ? `<span class="activity-agent" style="color:var(--text-muted)">sistema</span>`
+        : `<span class="activity-agent" style="color:${agentColor(e.agent)}">${escHtml(e.agent)}</span>`;
+      return `<div class="activity-entry">
+        <span class="activity-ts">${fmtTs(e.ts)}</span>
+        ${agentHtml}
+        <span class="activity-msg">${escHtml(e.msg)}</span>
+      </div>`;
+    }).join('');
+    if (atBottom) body.scrollTop = body.scrollHeight;
+  }
+
+  function mergeActivityLog(existing, incoming) {
+    if (!incoming || !incoming.length) return existing;
+    const seen = new Set(existing.map(e => `${e.ts}|${e.agent}|${e.msg}`));
+    const added = incoming.filter(e => !seen.has(`${e.ts}|${e.agent}|${e.msg}`));
+    const merged = [...existing, ...added];
+    return merged.length > 200 ? merged.slice(merged.length - 200) : merged;
+  }
+
+  function pollActivityFeed() {
+    if (!selectedSquad || !DATA) return;
+
+    // Fetch state + activity in parallel
+    Promise.all([
+      fetch('/api/squad-state/' + selectedSquad + '?t=' + Date.now()).then(r => r.json()),
+      fetch('/api/activity/' + selectedSquad + '?t=' + Date.now()).then(r => r.json()),
+    ]).then(([state, activityRes]) => {
+      const sq = DATA.squads.find(s => s.code === selectedSquad);
+      if (!sq) return;
+
+      let changed = false;
+
+      // Sync status + step directly from state.json (bypasses stale-detection in /api/status)
+      if (sq.status !== state.status) { sq.status = state.status; changed = true; }
+      if (state.step) {
+        const prev = JSON.stringify(sq.currentStep);
+        sq.currentStep = state.step;
+        sq.startedAt = state.startedAt || sq.startedAt;
+        sq.updatedAt = state.updatedAt || sq.updatedAt;
+        if (prev !== JSON.stringify(state.step)) changed = true;
+      }
+
+      // Sync agent statuses (preserves name/icon/desk from DATA)
+      if (Array.isArray(state.agents) && Array.isArray(sq.agents)) {
+        for (const sa of state.agents) {
+          const ag = sq.agents.find(a => a.id === sa.id);
+          if (ag) {
+            if (ag.status !== sa.status) { ag.status = sa.status; changed = true; }
+            if (!ag.desk && sa.desk) { ag.desk = sa.desk; changed = true; }
+          }
+        }
+      }
+
+      // Sync handoff
+      if (JSON.stringify(sq.handoff) !== JSON.stringify(state.handoff)) {
+        sq.handoff = state.handoff;
+        changed = true;
+      }
+
+      // Merge server-generated activity log
+      const incoming = activityRes.log || [];
+      if (incoming.length) {
+        const prev = activityLog.length;
+        activityLog = mergeActivityLog(activityLog, incoming);
+        if (activityLog.length !== prev) changed = true;
+      }
+      renderActivityFeed(activityLog);
+
+      if (changed) {
+        renderMetrics();
+        renderSquadList();
+        // Don't re-render office view if checkpoint is visible with typed text
+        const cpInput = document.getElementById('activityCheckpoint')
+          ? document.querySelector('#activityCheckpoint .activity-checkpoint-input') : null;
+        const checkpointHasText = cpInput && cpInput.value.trim().length > 0;
+        const focusedInCheckpoint = document.activeElement &&
+          document.activeElement.classList.contains('activity-checkpoint-input');
+        if (!checkpointHasText && !focusedInCheckpoint) {
+          if (currentView === 'office') renderOfficeView();
+          else if (currentView === 'scene') renderSceneView();
+        }
+        renderFooter();
+        $('#loadStatus').textContent = 'Atualizado ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+    }).catch(() => {});
+  }
+
+  // Fetch live state.json for a squad and update its pipeline in DATA
+  function refreshSquadPipeline(squadCode) {
+    fetch('/api/squad-state/' + squadCode + '?t=' + Date.now())
+      .then(r => r.json())
+      .then(state => {
+        const sq = DATA && DATA.squads.find(s => s.code === squadCode);
+        if (!sq) return;
+        const step = state.step || state.currentStep || null;
+        sq.currentStep = step;
+        sq.status = state.status || sq.status;
+        if (Array.isArray(state.agents) && sq.agents) {
+          for (const sa of state.agents) {
+            const ag = sq.agents.find(a => a.id === sa.id);
+            if (ag) ag.status = sa.status || ag.status;
+          }
+        }
+        if (currentView === 'office') renderOfficeView();
+        else if (currentView === 'scene') renderSceneView();
+        renderSquadList();
+      })
+      .catch(() => {});
+  }
+
+  function rerender() {
+    renderMetrics();
+    renderSquadList();
+    if (currentView === 'scene') renderSceneView();
+    else if (currentView === 'office') renderOfficeView();
+    else renderDataView();
+    renderFooter();
+  }
+  function renderAll() {
+    renderMetrics();
+    renderSquadList();
+    renderOfficeView();
+    renderFooter();
+  }
+
+  /* ── Render: Metrics ──────────────────────────────────────────── */
+  function renderMetrics() {
+    if (!DATA) return;
+    $('#metrics').innerHTML = `
+      <div class="metric-mini"><span class="metric-value">${DATA.totalSquads}</span><span class="metric-label">Squads</span></div>
+      <div class="metric-mini"><span class="metric-value">${DATA.activeSquads}</span><span class="metric-label">Ativos</span></div>
+      <div class="metric-mini"><span class="metric-value">${DATA.totalRuns}</span><span class="metric-label">Runs</span></div>
+      <div class="metric-mini"><span class="metric-value">${DATA.totalArtifacts}</span><span class="metric-label">Artefatos</span></div>`;
+  }
+
+  /* ── Render: Squad list ───────────────────────────────────────── */
+  function renderSquadList() {
+    if (!DATA) return;
+    const list = $('#squadList');
+    list.innerHTML = DATA.squads.map(sq => {
+      const stepLabel = sq.currentStep?.current ? `${sq.currentStep.current}/${sq.totalRuns||'?'}` : '';
+      const isDormant = sq.status==='inactive' && !(sq.totalRuns || sq.totalArtifacts);
+      return `<button class="squad-card ${isDormant?'inactive':''} ${selectedSquad===sq.code?'selected':''}" data-squad="${sq.code}">
+        <span class="badge-dot" style="width:8px;height:8px;border-radius:50%;background:${sidebarDotColor(sq)};flex-shrink:0"></span>
+        <span class="squad-card-name">${sq.name}</span>
+        ${stepLabel?`<span class="squad-card-step">${stepLabel}</span>`:''}
+      </button>`;
+    }).join('');
+    list.querySelectorAll('.squad-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSquad = btn.dataset.squad;
+        activityLog = []; // reset accumulated log on squad switch
+        renderSquadList();
+        if (currentView==='scene') renderSceneView();
+        else if (currentView==='office') renderOfficeView();
+        renderFooter();
+        pollActivityFeed();
+        if (isSquadRunningNow(selectedSquad)) {
+          renderActiveRuns();
+          pollPendingQuestions();
+        }
+      });
+    });
+  }
+  function dotColor(s) {
+    if (!s) return 'var(--text-muted)';
+    const m = {running:'var(--accent-cyan)',working:'var(--accent-cyan)',done:'var(--accent-green)',completed:'var(--accent-green)',checkpoint:'var(--accent-amber)',error:'var(--accent-red)',inactive:'var(--text-muted)'};
+    return m[s.toLowerCase()] || 'var(--text-muted)';
+  }
+  function sidebarDotColor(sq) {
+    const status = (sq.status || '').toLowerCase();
+    if (isSquadRunningNow(sq.code)) return 'var(--accent-cyan)';
+    if (status === 'error') return 'var(--accent-red)';
+    return 'var(--accent-green)';
+  }
+
+  /* ── Render: Scene View (Office 3D) ───────────────────────────── */
+  function renderSceneView() {
+    const container = $('#sceneContainer');
+    if (!DATA || !selectedSquad) {
+      container.innerHTML = '<div class="scene-empty"><span style="font-size:48px">🏢</span><span>Selecione um squad</span></div>';
+      return;
+    }
+    const sq = DATA.squads.find(s=>s.code===selectedSquad);
+    if (!sq) { container.innerHTML = '<div class="scene-empty">Squad não encontrado</div>'; return; }
+
+    const latestRun = sq.runs && sq.runs[0];
+    const latestArtifacts = latestRun ? latestRun.artifacts||[] : [];
+
+    // Clock
+    const now = new Date();
+    const clock = now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0')+':'+now.getSeconds().toString().padStart(2,'0');
+
+    let html = `<div class="office-wall">
+      <div class="office-wall-deco">
+        <div class="office-window"></div>
+        <div class="office-sign">${sq.name}</div>
+        <div class="office-clock" id="scene-clock">${clock}</div>
+        <div class="office-window"></div>
+      </div>
+      <div class="office-floor">
+        <div class="office-grid">`;
+
+    for (const ag of (sq.agents||[])) {
+      const st = ag.status||'idle';
+      const glowCls = ['done','completed'].includes(st)?'glow-done':st==='running'||st==='working'?'glow-working':st==='checkpoint'?'glow-checkpoint':st==='error'?'glow-error':'glow-idle';
+      const colors = agentColors(ag.id);
+
+      // Find artifacts for this agent from latest run
+      const agArtifacts = latestArtifacts.filter(a => a.path && a.path.toLowerCase().includes(ag.id.toLowerCase())).slice(0,5);
+      const mainArtifact = latestArtifacts.find(a => a.href);
+
+      const dotBg = ['done','completed'].includes(st)?'var(--accent-green)':st==='running'||st==='working'?'var(--accent-cyan)':st==='checkpoint'?'var(--accent-amber)':st==='error'?'var(--accent-red)':'var(--text-muted)';
+
+      const artifactsHtml = agArtifacts.length > 0
+        ? `<div class="office-desk-artifacts">
+            <div class="office-desk-artifacts-title">Artefatos</div>
+            ${agArtifacts.map(a=>`<a class="office-desk-artifact-link" href="${a.href||'#'}" target="_blank">${artifactIcon(a.type)} ${a.name}</a>`).join('')}
+          </div>`
+        : '';
+
+      html += `<div class="office-desk" style="grid-column:${(ag.desk?.col||1)};grid-row:${(ag.desk?.row||1)}">
+        ${artifactsHtml}
+        <div class="office-nameplate">${ag.name||ag.id}</div>
+        <div class="office-monitor ${glowCls}">
+          <div class="office-monitor-screen">${ag.icon||'🤖'}</div>
+        </div>
+        <div class="office-avatar" style="--avatar-skin:${colors.skin};--avatar-hair:${colors.hair};--avatar-shirt:${colors.shirt};--avatar-pants:${colors.pants}"></div>
+        <div class="office-desk-front"></div>
+        <div class="office-agent-meta">
+          <span class="office-agent-badge badge badge-${statusClass(st)}"><span class="badge-dot" style="background:${dotBg}"></span>${statusLabel(st)}</span>
+          ${mainArtifact?`<a class="office-agent-link" href="${mainArtifact.href}" target="_blank">${artifactIcon(mainArtifact.type)} ${mainArtifact.name}</a>`:''}
+        </div>
+      </div>`;
+    }
+
+    html += '</div></div>';// close grid + floor
+
+    // Handoff overlay
+    if (sq.handoff && sq.handoff.from) {
+      html += `<div class="scene-handoff">
+        <span>✉️</span>
+        <span style="font-weight:700;color:var(--accent-cyan)">${sq.handoff.from}</span>
+        <span style="color:var(--text-muted)">→</span>
+        <span style="font-weight:700;color:var(--accent-green)">${sq.handoff.to||'concluído'}</span>
+        <span style="color:var(--text-secondary);flex:1">${sq.handoff.message||''}</span>
+        ${sq.handoff.completedAt?`<span style="font-size:9px;color:var(--text-muted)">${formatDate(sq.handoff.completedAt)}</span>`:''}
+      </div>`;
+    }
+
+    html += '</div>'; // close wall
+
+    container.innerHTML = html;
+
+    // Live clock tick
+    setInterval(()=>{
+      const el = document.getElementById('scene-clock');
+      if (el) { const n=new Date(); el.textContent=n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0')+':'+n.getSeconds().toString().padStart(2,'0'); }
+    }, 1000);
+  }
+
+  /* ── Render: Office View ──────────────────────────────────────── */
+  function renderOfficeView() {
+    const container = $('#officeView');
+    if (!selectedSquad) {
+      container.innerHTML = '<div class="empty-state"><span class="empty-icon">🏢</span><span>Selecione um squad</span></div>';
+      return;
+    }
+    const sq = DATA.squads.find(s=>s.code===selectedSquad);
+    if (!sq) { container.innerHTML = '<div class="empty-state">Squad não encontrado</div>'; return; }
+
+    let html = '';
+
+    // Header card
+    html += `<div class="office-header">
+      <div>
+        <div class="office-squad-name">${sq.name}</div>
+        <div class="office-squad-desc">${sq.description||''}</div>
+      </div>
+      <div class="office-squad-meta">
+        <span class="badge badge-${statusClass(sq.status)}" style="font-size:12px;padding:4px 10px"><span class="badge-dot"></span> ${statusLabel(sq.status)}</span>
+        ${sq.startedAt?`<span style="color:var(--text-secondary);font-size:12px">Início:</span> <span style="color:#fff;font-size:12px;font-weight:600">${formatDate(sq.startedAt)}</span>`:''}
+        ${sq.updatedAt?`<span style="color:var(--text-secondary);font-size:12px">Atualizado:</span> <span style="color:#fff;font-size:12px;font-weight:600">${formatDate(sq.updatedAt)}</span>`:''}
+        ${sq.version?`<span style="color:var(--text-secondary);font-size:12px">versão</span> <span style="color:#fff;font-size:12px;font-weight:600">v${sq.version}</span>`:''}
+      </div>
+    </div>`;
+
+    // Pipeline
+    if (sq.pipeline && sq.pipeline.length > 0) {
+      const cur = sq.currentStep?.current||0;
+      html += '<div class="pipeline-wrap"><div class="pipeline-bar">';
+      sq.pipeline.forEach((step,i) => {
+        const isA=step.step===cur, isC=step.step<cur, cls=isA?'active':isC?'completed':'';
+        if(i>0) html += `<div class="pipeline-connector ${isC||isA?'done':''}"></div>`;
+        html += `<div class="pipeline-step ${cls}" title="${step.name}"><div class="pipeline-step-num">${step.step}</div><div class="pipeline-step-name">${step.name}</div></div>`;
+      });
+      html += '</div></div>';
+    }
+
+    // Handoff
+    if (sq.handoff && sq.handoff.from) {
+      html += `<div class="handoff-banner"><span>✉️</span><span class="handoff-from">${sq.handoff.from}</span><span class="handoff-arrow">→</span><span class="handoff-to">${sq.handoff.to||'concluído'}</span><span class="handoff-msg">${sq.handoff.message||''}</span>${sq.handoff.completedAt?`<span style="font-size:10px;color:var(--text-muted)">${formatDate(sq.handoff.completedAt)}</span>`:''}</div>`;
+    }
+
+    // Agent Desks
+    if (sq.agents && sq.agents.length > 0) {
+      html += `<div class="desks-section"><div class="desks-title">Mesas de Trabalho</div><div class="desks-grid">`;
+      for (const ag of sq.agents) {
+        const st = ag.status||'idle';
+        const cls = ['done','completed'].includes(st)?'desk-done':st==='running'||st==='working'?'desk-running':st==='checkpoint'?'desk-working':st==='error'?'desk-error':'';
+        const dotBg = ['done','completed'].includes(st)?'var(--accent-green)':st==='running'||st==='working'?'var(--accent-cyan)':st==='checkpoint'?'var(--accent-amber)':st==='error'?'var(--accent-red)':'var(--text-muted)';
+        const col = ag.desk?.col||'?';
+        const row = ag.desk?.row||'?';
+        html += `<div class="desk-card ${cls}">
+          <div class="desk-card-icon">${ag.icon||'🤖'}</div>
+          <div class="desk-card-name">${ag.name||ag.id}</div>
+          <div class="desk-card-status"><span class="badge-dot" style="background:${dotBg}"></span> ${statusLabel(st)}</div>
+          <div class="desk-card-pos">Mesa ${col},${row}</div>
+        </div>`;
+      }
+      html += '</div></div>';
+    }
+
+    // Activity Feed
+    const isRunning = ['running','working','checkpoint'].includes((sq.status||'').toLowerCase());
+    const stopBtn = isRunning ? `<button class="activity-stop-btn" id="activityStopBtn">■ Parar</button>` : '';
+    html += `<div class="activity-feed">
+      <div class="activity-feed-header">
+        <span>⚡ Atividade em Tempo Real</span>
+        <span class="activity-feed-header-right">${stopBtn}<span id="activityCount"></span></span>
+      </div>
+      <div class="activity-checkpoint" id="activityCheckpoint" style="display:none"></div>
+      <div class="activity-feed-body" id="activityFeedBody">
+        <div class="activity-empty">Aguardando atividade do runner...</div>
+      </div>
+    </div>`;
+
+    // Runs
+    if (sq.runs && sq.runs.length > 0) {
+      html += `<div class="runs-section"><div class="runs-title">Histórico de Runs (${sq.totalRuns})</div><div class="runs-grid">`;
+      for (let ri=0; ri<Math.min(sq.runs.length,12); ri++) {
+        const run=sq.runs[ri], artifacts=run.artifacts||[], runId=`run-${sq.code}-${ri}`;
+        html += `<div class="run-card" data-run-id="${runId}" data-run-index="${ri}">
+          <div class="run-card-header">
+            <span class="run-card-date">${formatDateShort(run.date)} ${run.version?`(${run.version})`:''}</span>
+            <span class="run-card-artifacts">${artifacts.length} artefatos</span>
+          </div>
+          ${run.state?.status?`<span class="badge badge-${statusClass(run.state.status)}" style="margin-bottom:6px"><span class="badge-dot"></span> ${statusLabel(run.state.status)}</span>`:''}
+          <div class="run-artifacts-list" id="${runId}-chips">
+            ${renderArtifactChips(artifacts, false, runId)}
+          </div>
+        </div>`;
+      }
+      html += '</div></div>';
+    }
+
+    container.innerHTML = html;
+
+    // Populate activity feed with current accumulated log
+    renderActivityFeed(activityLog);
+
+    // Bind stop button in activity feed header
+    const stopBtnEl = container.querySelector('#activityStopBtn');
+    if (stopBtnEl) {
+      stopBtnEl.addEventListener('click', () => {
+        const activeRun = activeRunsData.find(r => r.squad === selectedSquad && r.status === 'running');
+        // External runs (started via Claude Code) use stop-squad; dashboard-spawned use stop/<runId>
+        const url = (!activeRun || activeRun.external)
+          ? `/api/stop-squad/${selectedSquad}`
+          : `/api/stop/${activeRun.runId}`;
+        fetch(url, { method: 'POST' })
+          .then(() => { pollActiveRuns(); pollActivityFeed(); })
+          .catch(err => alert('Erro: ' + err.message));
+      });
+    }
+
+    // Re-render any pending checkpoint inline
+    renderCheckpointInFeed();
+
+    // Bind run card events
+    container.querySelectorAll('.run-artifact-more').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const c = container.querySelector(`[data-run-id="${btn.dataset.runTarget}"]`);
+        expandRunCard(c, sq.runs[parseInt(c.dataset.runIndex)]);
+      });
+    });
+    container.querySelectorAll('.run-card').forEach(card => {
+      card.addEventListener('click', e => {
+        if(e.target.closest('a')||e.target.closest('.run-artifact-more')||e.target.closest('.run-card-collapse')) return;
+        const ri = parseInt(card.dataset.runIndex);
+        card.classList.contains('expanded') ? collapseRunCard(card, sq.runs[ri]) : expandRunCard(card, sq.runs[ri]);
+      });
+    });
+  }
+
+  function expandRunCard(card, run) {
+    const a=run.artifacts||[], el=card.querySelector('.run-artifacts-list');
+    card.classList.add('expanded');
+    el.innerHTML = a.map(x=>`<a class="run-artifact-chip" href="${x.href||'#'}" target="_blank" title="${x.path} — ${formatSize(x.size)}">${artifactIcon(x.type)} ${x.name}</a>`).join('')
+      + `<span class="run-card-collapse">▲ recolher</span>`;
+    el.querySelector('.run-card-collapse')?.addEventListener('click', e => { e.stopPropagation(); collapseRunCard(card,run); });
+  }
+  function collapseRunCard(card, run) {
+    const a=run.artifacts||[], el=card.querySelector('.run-artifacts-list');
+    card.classList.remove('expanded');
+    el.innerHTML = renderArtifactChips(a, false);
+    el.querySelector('.run-artifact-more')?.addEventListener('click', e => { e.stopPropagation(); expandRunCard(card,run); });
+  }
+  function renderArtifactChips(artifacts, expanded = false, runId = '') {
+    const a = artifacts || [];
+    if (!a.length) return '<span class="run-artifacts-empty">sem artefatos na pasta output</span>';
+    const visible = expanded ? a : a.slice(0, 8);
+    return visible.map(x=>`<a class="run-artifact-chip" href="${x.href||'#'}" target="_blank" title="${x.path} — ${formatSize(x.size)}">${artifactIcon(x.type)} ${x.name}</a>`).join('')
+      + (!expanded && a.length > 8 ? `<span class="run-artifact-more" ${runId ? `data-run-target="${runId}"` : ''}>+${a.length-8} mais</span>` : '');
+  }
+
+  /* ── Render: Data View ────────────────────────────────────────── */
+  function renderDataView() {
+    const container = $('#dataView');
+    if (!DATA) { container.innerHTML = '<div class="empty-state">Sem dados</div>'; return; }
+
+    const searchEl = container.querySelector('.data-search');
+    const filterEl = container.querySelector('.data-filter-select');
+    const q = (searchEl?.value||'').toLowerCase();
+    const fStatus = filterEl?.value||'all';
+
+    let rows = DATA.squads.flatMap(sq => (sq.runs||[]).map(r => ({...r, squadName:sq.name, squadCode:sq.code})));
+    if (q) rows = rows.filter(r => r.squadName.toLowerCase().includes(q) || r.date?.includes(q));
+    if (fStatus !== 'all') rows = rows.filter(r => statusClass(r.state?.status||'')===fStatus);
+
+    rows.sort((a,b) => {
+      let va, vb;
+      if (sortCol==='squad') { va=a.squadName; vb=b.squadName; }
+      else if (sortCol==='status') { va=a.state?.status||''; vb=b.state?.status||''; }
+      else if (sortCol==='artifacts') { va=a.artifacts?.length||0; vb=b.artifacts?.length||0; }
+      else if (sortCol==='size') { va=a.artifacts?.reduce((s,x)=>s+x.size,0)||0; vb=b.artifacts?.reduce((s,x)=>s+x.size,0)||0; }
+      else { va=a.date||''; vb=b.date||''; }
+      return va<vb?-sortDir:va>vb?sortDir:0;
+    });
+
+    const arrow = dir => dir===1?'↑':'↓';
+    const th = (col,label) => `<th data-sort="${col}">${label}${sortCol===col?' '+arrow(sortDir):''}</th>`;
+
+    container.innerHTML = `
+      <div class="data-filters">
+        <input class="data-search" placeholder="Buscar..." value="${q}">
+        <select class="data-filter-select">
+          <option value="all" ${fStatus==='all'?'selected':''}>Todos</option>
+          <option value="done" ${fStatus==='done'?'selected':''}>Concluído</option>
+          <option value="running" ${fStatus==='running'?'selected':''}>Rodando</option>
+          <option value="working" ${fStatus==='working'?'selected':''}>Trabalhando</option>
+          <option value="error" ${fStatus==='error'?'selected':''}>Erro</option>
+        </select>
+        <span class="data-results">${rows.length} resultados</span>
+      </div>
+      <table class="data-table">
+        <thead><tr>${th('squad','Squad')}${th('date','Data')}${th('status','Status')}${th('step','Step')}${th('artifacts','Artefatos')}${th('size','Tamanho')}</tr></thead>
+        <tbody>${rows.map(r=>{
+          const st=r.state?.status||'';
+          const artCount=r.artifacts?.length||0;
+          const artSize=r.artifacts?.reduce((s,x)=>s+(x.size||0),0)||0;
+          const stepLabel=r.state?.currentStep?.current&&r.state?.currentStep?.total?`${r.state.currentStep.current}/${r.state.currentStep.total}`:'—';
+          return `<tr>
+            <td>${r.squadName}</td>
+            <td>${formatDateShort(r.date)} ${r.version?`(${r.version})`:''}</td>
+            <td>${st?`<span class="badge badge-${statusClass(st)}"><span class="badge-dot"></span> ${statusLabel(st)}</span>`:'—'}</td>
+            <td>${stepLabel}</td>
+            <td>${artCount}</td>
+            <td>${formatSize(artSize)}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>`;
+
+    container.querySelector('.data-search')?.addEventListener('input', ()=>renderDataView());
+    container.querySelector('.data-filter-select')?.addEventListener('change', ()=>renderDataView());
+    container.querySelectorAll('.data-table th[data-sort]').forEach(th=>{
+      th.addEventListener('click',()=>{
+        if(sortCol===th.dataset.sort) sortDir*=-1;
+        else { sortCol=th.dataset.sort; sortDir=-1; }
+        renderDataView();
+      });
+    });
+  }
+
+  /* ── Render: Footer ───────────────────────────────────────────── */
+  function renderFooter() {
+    if (!DATA || !selectedSquad) return;
+    const sq = DATA.squads.find(s=>s.code===selectedSquad);
+    if (!sq) return;
+    const step = sq.currentStep?.name ? `— Step ${sq.currentStep.current}/${sq.pipeline?.length||'?'} — ${sq.currentStep.name}` : '';
+    const age = sq.updatedAt ? (() => {
+      const d = Math.floor((Date.now()-new Date(sq.updatedAt))/60000);
+      return d<60?`(${d}h ${d%60}m atrás)`:'';
+    })() : '';
+    $('#footerLeft').innerHTML = `<strong>${sq.name}</strong> ${step} ${age}`;
+    $('#footerRight').textContent = `Gerado: ${formatDateShort(DATA.generatedAt?.slice(0,10))} ${DATA.generatedAt?.slice(11,16)||''}`;
+  }
+
+  /* ── View switching ───────────────────────────────────────────── */
+  $$('.view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentView = btn.dataset.view;
+      $$('.view-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      $$('.view').forEach(v=>v.classList.remove('active'));
+      $(`#${currentView==='scene'?'sceneView':currentView==='office'?'officeView':'dataView'}`).classList.add('active');
+      if (currentView==='scene') renderSceneView();
+      else if (currentView==='office') renderOfficeView();
+      else renderDataView();
+    });
+  });
+
+  /* ── Run Modal & Active Runs ─────────────────────────────────── */
+  let activeRunsData = [];
+  let expandedRuns = new Set();
+  let pendingQuestions = {};
+
+  function isSquadRunningNow(squadCode) {
+    return activeRunsData.some(r => r.squad === squadCode && r.status === 'running');
+  }
+
+  function openRunModal() {
+    $('#runModalOverlay').classList.remove('hidden');
+    const list = $('#runSquadList');
+    list.innerHTML = 'Carregando...';
+    Promise.all([
+      fetch('/api/squads').then(r=>r.json()),
+      fetch('/api/active-runs').then(r=>r.json()),
+    ]).then(([squadsRes, runsRes]) => {
+      const runningSquads = new Set((runsRes.runs||[]).filter(r=>r.status==='running').map(r=>r.squad));
+      const squads = squadsRes.squads || [];
+      if (!squads.length) { list.innerHTML = '<div style="color:var(--text-muted);font-size:12px">Nenhum squad encontrado.</div>'; return; }
+      list.innerHTML = squads.map(sq => {
+        const isRunning = runningSquads.has(sq.code);
+        return `<div class="run-squad-item ${isRunning?'running':''}" data-squad="${sq.code}">
+          <div>
+            <div class="run-squad-name">${sq.name}</div>
+            <div class="run-squad-meta">${sq.code}${sq.hasCheckpoints?' · tem checkpoints':''}</div>
+          </div>
+          ${isRunning ? '<span class="badge badge-running"><span class="badge-dot"></span> rodando</span>' : '<span style="font-size:12px">▶</span>'}
+        </div>`;
+      }).join('');
+      list.querySelectorAll('.run-squad-item:not(.running)').forEach(item => {
+        item.addEventListener('click', () => runSquad(item.dataset.squad));
+      });
+    }).catch(err => { list.innerHTML = `<div style="color:var(--accent-red);font-size:12px">Erro: ${err.message}</div>`; });
+  }
+
+  function runSquad(squadCode) {
+    $('#runModalOverlay').classList.add('hidden');
+
+    // Switch to this squad and show immediate feedback in the feed
+    selectedSquad = squadCode;
+    activityLog = [];
+    renderSquadList();
+    if (currentView === 'office') renderOfficeView();
+    else if (currentView === 'scene') renderSceneView();
+
+    // Inject a local entry right away so the user sees something immediately
+    const startingEntry = { ts: new Date().toISOString(), agent: 'system', msg: '▶ Iniciando run — aguardando Claude Code...' };
+    activityLog = [startingEntry];
+    renderActivityFeed(activityLog);
+
+    fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ squad: squadCode }),
+    })
+    .then(r=>r.json())
+    .then(data => {
+      if (!data.ok) {
+        activityLog.push({ ts: new Date().toISOString(), agent: 'system', msg: '✗ Erro ao iniciar: ' + (data.error||'desconhecido') });
+        renderActivityFeed(activityLog);
+        return;
+      }
+      activityLog.push({ ts: new Date().toISOString(), agent: 'system', msg: `✓ Run ${data.runId} iniciada — runner carregando...` });
+      renderActivityFeed(activityLog);
+      setTimeout(pollActiveRuns, 1500);
+      setTimeout(pollActivityFeed, 3000);
+    })
+    .catch(err => {
+      activityLog.push({ ts: new Date().toISOString(), agent: 'system', msg: '✗ Erro de rede: ' + err.message });
+      renderActivityFeed(activityLog);
+    });
+  }
+
+  function showActiveRunsPanel() {
+    $('#activeRunsPanel').classList.remove('hidden');
+  }
+
+  function pollActiveRuns() {
+    fetch('/api/active-runs')
+      .then(r=>r.json())
+      .then(data => {
+        activeRunsData = data.runs || [];
+        // Keep the floating panel hidden — checkpoint/stop is now inline in the activity feed
+        $('#activeRunsPanel').classList.add('hidden');
+        renderSquadList();
+        renderActiveRuns();
+        // Poll for checkpoint questions for any running run
+        const typing = document.activeElement && (
+          document.activeElement.classList.contains('activity-checkpoint-input') ||
+          document.activeElement.classList.contains('run-question-freetext') ||
+          document.activeElement.classList.contains('active-run-input')
+        );
+        if (!typing) pollPendingQuestions();
+        setTimeout(pollActiveRuns, activeRunsData.some(r=>r.status==='running') ? 3000 : 5000);
+      })
+      .catch(() => setTimeout(pollActiveRuns, 5000));
+  }
+
+  function renderActiveRuns() {
+    const list = $('#activeRunsList');
+    if (!activeRunsData.length) {
+      list.innerHTML = '<div style="padding:12px;font-size:11px;color:var(--text-muted)">Nenhum run ativo.</div>';
+      return;
+    }
+    // Show the selected squad's active chat first; fall back to all running runs.
+    const selectedRuns = activeRunsData.filter(r => r.status === 'running' && r.squad === selectedSquad);
+    const runsToShow = selectedRuns.length ? selectedRuns : activeRunsData.filter(r => r.status === 'running');
+    if (!runsToShow.length) {
+      list.innerHTML = '<div style="padding:12px;font-size:11px;color:var(--text-muted)">Nenhum run ativo.</div>';
+      return;
+    }
+
+    list.innerHTML = runsToShow.map(run => {
+      const isRunning = run.status === 'running';
+      const statusLabel = { running:'rodando', completed:'concluído', failed:'falhou', stopped:'parado' }[run.status] || run.status;
+      const isExternal = run.external === true;
+      return `<div class="active-run-item" data-run-id="${run.runId}">
+        <div class="active-run-item-header" data-goto-squad="${run.squad}" style="cursor:pointer" title="Ver pipeline deste squad">
+          <span class="badge-dot" style="width:7px;height:7px;border-radius:50%;background:${isRunning?'var(--accent-cyan)':run.status==='completed'?'var(--accent-green)':'var(--accent-red)'};flex-shrink:0;${isRunning?'animation:pulse 2s infinite':''}"></span>
+          <span class="active-run-squad">${run.squad}</span>
+          <span class="active-run-status">${statusLabel}${isExternal?' · externo':''}</span>
+          ${isRunning && !isExternal ? `<button class="active-run-stop" data-stop="${run.runId}">■ Stop</button>` : ''}
+        </div>
+        ${isExternal
+          ? `<div class="active-run-log" id="log-${run.runId}" style="font-size:10px;color:var(--text-muted);padding:8px 12px">Run iniciada via Claude Code — clique no header para ver o pipeline atualizado.</div>`
+          : `<div class="active-run-log" id="log-${run.runId}">(sem saída ainda)</div>`
+        }
+        <div class="run-question-panel" id="question-panel-${run.runId}" style="display:none"></div>
+        ${!isExternal ? `<div class="active-run-input-row">
+          <input class="active-run-input" id="input-${run.runId}" placeholder="Enviar mensagem para o agente…" />
+          <button class="active-run-send" data-send="${run.runId}">Enviar</button>
+        </div>` : ''}
+      </div>`;
+    }).join('');
+
+    // Click on run header → navigate to squad and refresh pipeline
+    list.querySelectorAll('[data-goto-squad]').forEach(header => {
+      header.addEventListener('click', e => {
+        if (e.target.closest('[data-stop]')) return; // don't intercept stop button
+        const code = header.dataset.gotoSquad;
+        if (code) {
+          selectedSquad = code;
+          renderSquadList();
+          if (currentView === 'office') renderOfficeView();
+          else if (currentView === 'scene') renderSceneView();
+          renderFooter();
+          refreshSquadPipeline(code);
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-stop]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const runId = btn.dataset.stop;
+        fetch(`/api/stop/${runId}`, { method: 'POST' })
+          .then(()=>pollActiveRuns())
+          .catch(err => alert('Erro: '+err.message));
+      });
+    });
+
+    list.querySelectorAll('[data-send]').forEach(btn => {
+      const runId = btn.dataset.send;
+      const input = document.getElementById(`input-${runId}`);
+      const doSend = () => {
+        const msg = input.value.trim();
+        if (!msg) return;
+        submitAnswer(runId, msg);
+        input.value = '';
+      };
+      btn.addEventListener('click', doSend);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') doSend(); });
+    });
+
+    // Always fetch logs for running runs (skip external runs — they have no log file)
+    runsToShow.filter(r => !r.external).forEach(run => fetchAndShowLog(run.runId));
+
+    // Re-render pending questions after DOM update
+    Object.keys(pendingQuestions).forEach(runId => renderPendingQuestion(runId));
+  }
+
+  function fetchAndShowLog(runId) {
+    fetch(`/api/log/${runId}`)
+      .then(r=>r.text())
+      .then(text => {
+        const el = document.getElementById(`log-${runId}`);
+        if (!el) return;
+        const atBottom = el.scrollHeight - el.scrollTop <= el.clientHeight + 20;
+        el.textContent = text || '(sem saída ainda)';
+        if (atBottom) el.scrollTop = el.scrollHeight;
+      })
+      .catch(() => {});
+  }
+
+  function pollPendingQuestions() {
+    const runningRuns = activeRunsData.filter(r => r.status === 'running' && !r.external);
+    runningRuns.forEach(run => {
+      fetch(`/api/pending-question/${run.runId}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.question) {
+            pendingQuestions[run.runId] = data.question;
+          } else {
+            delete pendingQuestions[run.runId];
+          }
+          renderCheckpointInFeed();
+        })
+        .catch(() => {});
+    });
+  }
+
+  function renderPendingQuestion(runId) {
+    // Also update the old panel (for runs panel compatibility) — hide it
+    const oldPanel = document.getElementById(`question-panel-${runId}`);
+    if (oldPanel) { oldPanel.innerHTML = ''; oldPanel.style.display = 'none'; }
+    // Render inline in the activity feed for the selected squad's run
+    renderCheckpointInFeed();
+  }
+
+  function renderCheckpointInFeed() {
+    const feedCheckpoint = document.getElementById('activityCheckpoint');
+    if (!feedCheckpoint) return;
+
+    const activeRun = activeRunsData.find(r => r.squad === selectedSquad && r.status === 'running');
+    const runId = activeRun ? activeRun.runId : null;
+    const q = runId ? pendingQuestions[runId] : null;
+
+    if (!q) {
+      feedCheckpoint.style.display = 'none';
+      feedCheckpoint.innerHTML = '';
+      return;
+    }
+
+    // Already rendered for this runId — don't re-render (would destroy typed text)
+    if (feedCheckpoint.dataset.runId === runId && feedCheckpoint.style.display !== 'none') return;
+
+    feedCheckpoint.dataset.runId = runId;
+    feedCheckpoint.style.display = 'block';
+
+    const optionsHtml = (q.options || []).map((opt, i) => `
+      <button class="activity-checkpoint-opt" data-option-index="${i}">
+        <div>${escHtml(opt.label)}</div>
+        ${opt.description ? `<div class="activity-checkpoint-opt-desc">${escHtml(opt.description)}</div>` : ''}
+      </button>
+    `).join('');
+    const freetextHtml = q.allowFreeText !== false ? `
+      <div class="activity-checkpoint-row">
+        <input class="activity-checkpoint-input" id="cp-input-${runId}" placeholder="Ou digite sua resposta…" />
+        <button class="activity-checkpoint-send" id="cp-send-${runId}">Enviar ↵</button>
+      </div>
+    ` : '';
+    feedCheckpoint.innerHTML = `
+      <div class="activity-checkpoint-header">⏸ Checkpoint — aguardando resposta</div>
+      <div class="activity-checkpoint-q">${escHtml(q.question)}</div>
+      <div class="activity-checkpoint-options">${optionsHtml}</div>
+      ${freetextHtml}
+    `;
+    feedCheckpoint.querySelectorAll('[data-option-index]').forEach((btn, i) => {
+      const label = String((q.options[i] || {}).label || '');
+      btn.addEventListener('click', () => submitAnswer(runId, label));
+    });
+    const sendBtn = document.getElementById(`cp-send-${runId}`);
+    if (sendBtn) sendBtn.addEventListener('click', () => {
+      const inp = document.getElementById(`cp-input-${runId}`);
+      if (inp && inp.value.trim()) submitAnswer(runId, inp.value.trim());
+    });
+    const inp = document.getElementById(`cp-input-${runId}`);
+    if (inp) inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); if (inp.value.trim()) submitAnswer(runId, inp.value.trim()); }
+    });
+  }
+
+  function submitAnswer(runId, answer) {
+    fetch(`/api/answer/${runId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answer }),
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.ok) {
+        delete pendingQuestions[runId];
+        renderPendingQuestion(runId);
+      } else {
+        alert('Erro ao enviar resposta: ' + (data.error || 'desconhecido'));
+      }
+    })
+    .catch(err => alert('Erro de rede: ' + err.message));
+  }
+
+  function submitFreeText(runId) {
+    const el = document.getElementById(`freetext-${runId}`);
+    if (!el || !el.value.trim()) return;
+    submitAnswer(runId, el.value.trim());
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  }
+
+  $('#openRunModal').addEventListener('click', openRunModal);
+  $('#runModalCancel').addEventListener('click', () => $('#runModalOverlay').classList.add('hidden'));
+  $('#runModalOverlay').addEventListener('click', e => { if(e.target===$('#runModalOverlay')) $('#runModalOverlay').classList.add('hidden'); });
+  $('#activeRunsClose').addEventListener('click', () => $('#activeRunsPanel').classList.add('hidden'));
+
+  // On startup, always start polling — panel shows if there are any runs
+  pollActiveRuns();
+
+  /* ── Boot ─────────────────────────────────────────────────────── */
+  loadData(true);
+
+})();
+</script>
+</body>
+</html>

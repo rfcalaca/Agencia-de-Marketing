@@ -1,0 +1,53 @@
+name: espiao-meta-ads
+title: "Pipeline Espião Meta Ads"
+version: "1.0.0"
+
+entry: steps/step-01-checkpoint-alvo.md
+
+steps:
+  - id: step-01-checkpoint-alvo
+    file: steps/step-01-checkpoint-alvo.md
+    type: checkpoint
+    next: step-02-scraping
+
+  - id: step-02-scraping
+    file: steps/step-02-scraping.md
+    agent: bruno-browser
+    execution: subagent
+    next: step-03-analise
+
+  - id: step-03-analise
+    file: steps/step-03-analise.md
+    agent: iris-inteligencia
+    execution: subagent
+    next: step-04-estrategia
+
+  - id: step-04-estrategia
+    file: steps/step-04-estrategia.md
+    agent: sofia-strategia
+    execution: inline
+    next: step-05-checkpoint-aprovacao
+
+  - id: step-05-checkpoint-aprovacao
+    file: steps/step-05-checkpoint-aprovacao.md
+    type: checkpoint
+    next: step-06-revisao
+
+  - id: step-06-revisao
+    file: steps/step-06-revisao.md
+    agent: vera-veredito
+    execution: inline
+    next: step-07-checkpoint-final
+
+  - id: step-07-checkpoint-final
+    file: steps/step-07-checkpoint-final.md
+    type: checkpoint
+    next: null
+
+checkpoints:
+  - step-01-checkpoint-alvo
+  - step-05-checkpoint-aprovacao
+  - step-07-checkpoint-final
+
+on_reject:
+  step-06-revisao: step-04-estrategia

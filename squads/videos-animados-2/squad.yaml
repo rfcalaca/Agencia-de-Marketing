@@ -1,0 +1,177 @@
+name: videos-animados-2
+display_name: "Vídeos Animados 2.0"
+description: >
+  Squad de geração de vídeos com IA usando Higgsfield Seedance 2.0 via Playwright.
+  Suporta text-to-video, image-to-video (imagem pronta, gerada via API ou Higgsfield NanoBanana 2).
+  O agente escreve prompts otimizados com a Skill selecionada, controla o browser,
+  faz polling até download, e mantém SESSION-RESUME.md para recuperação de falhas.
+version: "1.0.0"
+created: "2026-04-23"
+updated: "2026-04-23"
+performance_mode: alta-performance
+
+output:
+  versioned: true
+  folder_pattern: "{YYYY-MM-DD}"
+  base_dir: squads/videos-animados-2/output
+
+creator:
+  name: Wil
+  type: personal_brand
+  niche: Inteligência Artificial aplicada a negócios
+  platforms:
+    - instagram
+    - tiktok
+    - youtube
+  tone: acessível e inspirador
+  audience: desenvolvedores, empreendedores e entusiastas de IA brasileiros
+
+investigation:
+  enriched: false
+
+skills:
+  - web_search
+  - web_fetch
+  - playwright
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+  - pipeline/data/tone-of-voice.md
+
+agents:
+  - id: vitor-visao
+    name: Vitor Visão
+    file: agents/vitor-visao.agent.md
+  - id: iago-imagem
+    name: Iago Imagem
+    file: agents/iago-imagem.agent.md
+  - id: bruno-browser
+    name: Bruno Browser
+    file: agents/bruno-browser.agent.md
+  - id: sara-session
+    name: Sara Session
+    file: agents/sara-session.agent.md
+  - id: lucas-lipsync
+    name: Lucas Lipsync
+    file: agents/lucas-lipsync.agent.md
+  - id: renata-revisao
+    name: Renata Revisão
+    file: agents/renata-revisao.agent.md
+
+pipeline:
+  - step: 1
+    id: checkpoint-audio
+    name: "Configuração de Áudio"
+    type: checkpoint
+    description: >
+      Perguntar ao usuário se o vídeo terá:
+      (A) Diálogo entre personagens — falas com vozes distintas por personagem
+      (B) Apenas sons da cena — onomatopeias, latidos, barulhos, sem fala inteligível
+      (C) Sem áudio — vídeo mudo
+      Salvar decisão em pipeline/data/audio-config.md
+    outputFile: squads/videos-animados-2/pipeline/data/audio-config.md
+
+  - step: 2
+    id: checkpoint-config-lote
+    name: "Configuração do Lote"
+    type: checkpoint
+    outputFile: squads/videos-animados-2/pipeline/data/batch-config.md
+
+  - step: 3
+    id: checkpoint-modo-imagem
+    name: "Modo de Imagem"
+    type: checkpoint
+    outputFile: squads/videos-animados-2/pipeline/data/image-mode.md
+
+  - step: 4
+    id: iago-imagem
+    name: "Geração de Imagens"
+    agent: iago-imagem
+    execution: subagent
+    model_tier: powerful
+    inputFile: squads/videos-animados-2/pipeline/data/image-mode.md
+    outputFile: squads/videos-animados-2/output/images/
+
+  - step: 5
+    id: checkpoint-skill
+    name: "Seleção de Skill"
+    type: checkpoint
+    outputFile: squads/videos-animados-2/pipeline/data/skill-selected.md
+
+  - step: 6
+    id: vitor-visao
+    name: "Escrita de Prompts"
+    agent: vitor-visao
+    execution: inline
+    inputFile: squads/videos-animados-2/pipeline/data/batch-config.md
+    outputFile: squads/videos-animados-2/pipeline/data/prompts.md
+
+  - step: 7
+    id: checkpoint-prompts
+    name: "Aprovação dos Prompts"
+    type: checkpoint
+
+  - step: 8
+    id: sara-session-init
+    name: "Inicialização de Sessão"
+    agent: sara-session
+    execution: inline
+    inputFile: squads/videos-animados-2/pipeline/data/prompts.md
+    outputFile: squads/videos-animados-2/pipeline/data/session-resume.md
+
+  - step: 9
+    id: bruno-browser
+    name: "Geração no Higgsfield"
+    agent: bruno-browser
+    execution: inline
+    inputFile: squads/videos-animados-2/pipeline/data/prompts.md
+    outputFile: squads/videos-animados-2/output/
+
+  - step: 10
+    id: audio-voice-over
+    name: "Geração de Áudio e Voice Over"
+    description: >
+      Se o usuário selecionou áudio (A ou B), gerar as vozes/sons para o vídeo.
+      (A) Diálogo: usar XTTS v2 (pt-BR) ou F5-TTS (en-US) + edge-tts para personagens secundários + ffmpeg para mixar com delays do roteiro
+      (B) Sons/onomatopeias: gerar ou coletar efeitos sonoros e mixar com ffmpeg
+      (C) Sem áudio: pular este step
+      Ao final do step (modo A): checkpoint pergunta se usuário quer aplicar lipsync → gera lipsync-config.md
+    condition: "audio-config != C"
+    execution: inline
+    inputFile: squads/videos-animados-2/pipeline/data/audio-config.md
+    outputFile: squads/videos-animados-2/output/audio/
+
+  - step: 10b
+    id: lipsync
+    name: "Lipsync (Wav2Lip / SadTalker)"
+    agent: lucas-lipsync
+    execution: inline
+    condition: "lipsync-config exists"
+    inputFile: squads/videos-animados-2/pipeline/data/lipsync-config.md
+    outputFile: squads/videos-animados-2/output/
+
+  - step: 11
+    id: renata-revisao
+    name: "Revisão de Qualidade"
+    agent: renata-revisao
+    execution: inline
+    inputFile: squads/videos-animados-2/output/
+    outputFile: squads/videos-animados-2/output/session-report.md
+    on_reject: step-9
+
+  - step: 12
+    id: checkpoint-aprovacao-final
+    name: "Aprovação Final"
+    type: checkpoint
+
+checkpoints:
+  - step-1
+  - step-2
+  - step-3
+  - step-5
+  - step-7
+  - step-12

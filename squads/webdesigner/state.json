@@ -1,0 +1,15 @@
+{
+  "squad": "webdesigner",
+  "status": "done",
+  "step": { "current": 11, "total": 11, "label": "step-11-done" },
+  "agents": [
+    { "id": "bruno-brief", "name": "Bruno Brief", "icon": "🔍", "status": "done", "deliverTo": null, "desk": { "col": 1, "row": 1 } },
+    { "id": "clara-conversao", "name": "Clara Conversão", "icon": "✏️", "status": "done", "deliverTo": null, "desk": { "col": 2, "row": 1 } },
+    { "id": "davi-design", "name": "Davi Design", "icon": "🎨", "status": "done", "deliverTo": null, "desk": { "col": 3, "row": 1 } },
+    { "id": "fabio-firebase", "name": "Fábio Firebase", "icon": "💻", "status": "done", "deliverTo": null, "desk": { "col": 1, "row": 2 } },
+    { "id": "renata-revisao", "name": "Renata Revisão", "icon": "🔎", "status": "done", "deliverTo": null, "desk": { "col": 2, "row": 2 } }
+  ],
+  "handoff": null,
+  "startedAt": "2026-04-27T16:57:54Z",
+  "updatedAt": "2026-04-27T17:05:30Z"
+}

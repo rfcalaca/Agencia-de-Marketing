@@ -1,0 +1,236 @@
+Fala pessoal, como é que vocês estão? Beleza?
+Eu não dei falando com vocês nos grupos, né?
+Eu já estou batendo um papo num grupo,
+mas eu resolvi vir aqui gravar esse vídeo aqui pra facilitar um pouquinho.
+O que que eu fiz, tá?
+Pra gente facilitar um pouco a instalação,
+até porque tem pessoas que já conhecem um pouco da parte técnica,
+tem outras pessoas que não conhecem muito da parte técnica.
+Então, o que eu resolvi fazer?
+Primeiro, eu criei um material extremamente completo, tá?
+Que, pra instalação, criei um PDF extremamente completo.
+Eu vou pegar agora esse PDF,
+eu vou repassar com vocês um vídeo rapidinho sobre esse PDF
+pra vocês entenderem um pouquinho do começo dele,
+o que que tá ali e o que que é pra baixar, pra instalar, tá?
+Aí, fazendo isso, eu vou enviar esse vídeo pra vocês.
+Eu vou também pegar esse PDF, vou enviar pra vocês, tá?
+E aí, vocês vão poder fazer a instalação.
+Basicamente, o que é?
+Ali no PDF, você vai poder fazer exatamente se quiser aprender, né?
+Pode fazer ali na mão, tudo.
+Mas, se você quiser só facilitar e só você só quer tá com o sistema instalado,
+você vai fazer alguns primeiros passos da instalação,
+que é criar sua conta no GitHub, baixar o anti-graph,
+baixar o anti-graph, você vai lá, coloca a extensão do Codex,
+você coloca a extensão do Codex,
+você ali no terminal instala o Cloud Code,
+do Codex, não, do Codex ou do Cloud Code,
+aí, você tá ali no terminal, você baixa,
+né, você instala o Cloud Code no terminal,
+vai abrir, fazer o login, login é igual,
+você vai clicar intuitivo ali,
+ele vai falar pra você aí, pra abrir o browser,
+pra ver o seu Google Chrome ali ou Safari,
+abrir o browser com o seu login do Cloud,
+aí do... é, abrir ali com o seu login do Cloud,
+você entrou ali com o seu login do Cloud,
+fez o login ali na tela, autorizou,
+pronto, tá funcionando, tá?
+A partir de momento, é só você pegar esse PDF que eu gerei,
+joga lá dentro do Cloud Code, fala pra ele instalar,
+assim como tá, vou mostrar pra vocês aqui, tá?
+Vamos lá, beleza, ó pessoal, aqui é o documento que falei
+pra vocês que eu gerei, né?
+Ó, aqui tá o manual, tá?
+Aqui você vai ver, tá falando pra criar os acessos,
+aí se a gente for lá, tá falando aqui o que você tem que fazer,
+né?
+Você vai criar os acessos pra onde você tem que mandar o link
+pra você criar o acesse, não, criar sua conta no GitHub,
+se pedir ali pra você, não lembra agora se pede pra escolher
+um plano, mas tem o Free, e você pode escolher o Free
+que ele não cobra nada.
+Então fez isso daqui, ó, em resumo, você vai criar sua conta,
+cria sua conta, você pode enviar um e-mail pra gente
+com o e-mail da sua conta, tá?
+Você manda um e-mail pra esse e-mail aqui com o e-mail da sua conta,
+tá bom?
+Beleza?
+Bom, esse aqui é um.
+Depois, basicamente, que é, vamos voltar aqui no menu,
+basicamente, você fez isso, você vai instalar agora o
+Anti-Gravity ou o VS Code.
+Eles são basicamente a mesma coisa, só que o Anti-Gravity
+ele é construído em cima do VS Code, né?
+Exatamente igual, só que você tem ali, ou se você quiser
+usar em algum momento pra resolver alguma coisa,
+ou você tem ali a Inteligência Artificial do Google, né,
+pra desenvolvimento, pra criar código,
+criar programas, então você tem ali a Inteligência do Google,
+que é o E-Gemini ali, que vai tá, é o Anti-Gravity ali,
+que é o que faz o gerenciamento desse modelo,
+mas você tem ali pra escolher o G-Gemini,
+por exemplo, pro, o 3.1 Pro, o Flash,
+e se caso você precisa usar alguma coisa, então eu,
+eu sempre acabo usando o Anti, eu deixo instalar do Anti-Gravity,
+não abro mais muito o VS Code, porque por mais que eu estou
+usando ali o Cloud Code, se eu precisar fazer alguma
+coisinha que eu não quero usar o Cloud Code,
+eu posso ali já, só do lado já tá o Anti-Gravity, tá?
+Vou até mostrar pra vocês aqui, eu já mostro pra vocês,
+mas então aqui, ó, você escolhe se quer usar o Anti-Gravity
+o VS Code, e aqui já tem tudo que vocês precisam
+também pra instalar, ó, pra instalar o VS Code,
+onde você vai baixar, mesma coisa, vai instalar o Anti-Gravity
+depois, antes vai baixar, tá?
+Baixou, VS Code Anti-Gravity, e aqui que é o próximo passo,
+instalar o Cloud Code ou o Codex, tá?
+Aí eu, ó, vamos passar aqui pelos passapassos,
+Anti-Gravity, ó, Anti-Gravity, fica aqui, ó, no
+anti-gravity.google, você pode vir aqui,
+fazer o download dele pra sua máquina, tá?
+O GitHub, que vocês precisam criar conta é aqui,
+github.com, tá?
+Aí vocês criam a conta no, no GitHub aqui,
+vocês fazem aquele passo lá que eu falei,
+mando o e-mail lá pra gente, que a gente vai,
+automaticamente a gente vai estar inserindo aqui,
+dando permissões pra você usar esse repositório.
+Aqui, é uma extensão pro Anti-Gravity,
+ali, pro VS Code do Cloud Code,
+mas aqui, vocês não precisam, tá?
+Vocês podem simplesmente vir aqui depois,
+as extensões, e buscar elas aqui, ó.
+Escrever Cloud, ou escrever Open-A e Codex, tá?
+Você vai instalar essas duas extensões,
+basicamente, vocês podem ver,
+aqui, por exemplo, eu tô usando o Cloud Code,
+inclusive, aqui, ele terminou de fazer, era uma atualização.
+Aqui, ele acabou de criar pra mim,
+criativos animar, né? Alguns criativos,
+naquele, criou criativo animado,
+mas, a partir de um criativo estático,
+que ele também criou, depois eu pedi pra,
+ele animar os criativos.
+Desse lado aqui, ó, é onde eu falei pra você,
+que é o Anti-Gravity, né?
+É onde você pode conversar com ele,
+também, pra pedir algumas coisas.
+É difícil, eu pedi aqui, quando eu tô usando o,
+o Cloud, a não ser que é um,
+de repente, eu gosto de testar algumas coisas,
+e acabo pedindo aqui.
+Bom, você vê aqui, que aqui é o Codex,
+eu falei pra quem for usar o Codex também,
+ele vai abrir aqui, ó, lá, abriu,
+você vai poder conversar aqui, você escolhe
+qual, ó, o modelo que você tá querendo usar,
+tá? O 5.5 gasta muito,
+eu acho que eu aconselho a usar o 5.4,
+ou até um pouquinho inferior.
+Bom, então, basicamente, que vocês vão precisar ter.
+Vocês vão precisar ter conta no GitHub,
+vão precisar ter conta no Cloud,
+ou conta no Chat.pt.
+Pra, a instalação depois do Cloud,
+né, essa é a extensão que eu mostrei ali pra vocês agora,
+aonde vocês vão estar achando aqui,
+nas extensões pra baixar,
+depois da extensão,
+aqui também, pra você instalar ele,
+é só você vim aqui copiar,
+mas tem no documento, tá?
+Vocês não vão precisar vim aqui,
+porque já tem no documento,
+como tá aqui no documento,
+é só você escopiar isso daqui depois,
+isso que eu falei, ó, depois que você instala o
+antigravity, tá? Tá aqui que são antigravity,
+tá lá, você pode vim aqui, a terminal,
+novo terminal, vai abrir aqui,
+e você manda instalar
+o Cloud Code.
+Ah, uma coisa,
+quando vocês forem abrir
+o antigravity vocês,
+lá primeiro, vocês vão criar uma pastinha
+no computador de vocês, cês criam uma pasta,
+aí vocês vão vim aqui no antigravity,
+vão aqui, ó, vai estar essa janela aqui,
+nova janela, ok?
+Vocês vão simplesmente pegar aqui,
+e abrir a pasta
+que você criou lá, tá? Só cria mesmo
+uma pastinha em branco, não precisa fazer nada,
+aí você vem aqui, e abre aquela pasta lá,
+abrir a pasta, aí, abrir a pasta,
+vai que é numa tela aqui de vocês,
+mais parecido, você pode vim aqui
+em terminal, vai abrir essa tela aqui
+pra vocês, só você vim aqui, ó, colar
+esse comando, e dá Enter, e ele vai
+começar a fazer instalação, tá? É o que falei
+pra vocês aqui, ali,
+deixa eu voltar pro manual,
+aí ó, aqui, bom, deixa eu ver lá
+de novo aqui que tem aqui. Então, instalou
+o Codex, aí tem instalação
+do Node.js
+e do Git, né?
+Mas aqui é o seguinte, pessoal,
+aqui, como eu já falo até no começo
+depois que você instalou o Codex, ou
+instalou
+o Cloud Code, né? Ou instalou
+o Codex, né? Que aqui, se você também pode instalar
+eu falei ali só do Cloud Code,
+mas aqui é o Cloud Code, e logo aqui embaixo
+o Codex, é a mesma coisa, é a mesma coisa,
+vai lá no terminal, se você for
+usar o Codex, vai lá no terminal, aqui,
+vou de novo pra não ter dúvida depois,
+ó, vem aqui no terminal,
+aonde vai colar o do, aqui
+do Cloud Code, se for do Codex, você vai
+vim aqui, e vai colar o do Codex, tá? Então
+basicamente é isso aqui.
+Aí, pera aí, depois que vocês fizeram isso
+aí vocês têm opção que é o seguinte, vocês podem
+só, igual tá escrito aqui, ó, no começo
+do documento, dá uma lida aí no documento
+que vocês pegarem só o começo, ó,
+o começo do documento ele já fala
+que tem um hack, a forma mais rápida instalar
+é deixar o Cloud Code ao Codex que fazer por você
+e aquele falo, depois que você instalou
+o Cloud Code, você vai...
+depois que instalou
+o Cloud Code ao Codex, você vai
+vir, ele vai... você vai instalar
+essa extensão, né?
+vai instalar a extensão também, vai fazer o login
+aí, quando você abrir, vai estar uma tela
+parecida com essa, essa tela parecida aqui
+você pode simplesmente chegar aqui
+e colar esse prompt que tá aqui, ó, tá?
+e mandar ele ler, nessa hora
+que a única coisa que você vai ter que fazer
+é você vai pegar esse PDF aqui, que eu vou enviar
+pra vocês, e você vai colocar ele
+na mesma pasta
+que você criou pra abrir o projeto, lembra
+que falei pra vocês criarem aqui uma... cria uma pasta
+aqui pra abrir... pra abrir esse projeto
+pra abrir o sistema, aí você vai ter criado
+essa pasta em branco mesmo, você só copia
+o arquivo do PDF, joga lá
+e manda essa mensagem pra ele, e aí ele vai fazer
+todo o restante da instalação sozinho
+se você quiser você mesmo fazer uma instalação
+aí vai, ó, seguir no manual lá
+item por item aqui, ó
+não diz que alguma coisa que vai precisar, tá?
+mas é isso, espero que ajude aí
+e vamos instalar aí pra vocês colocar pra rodar
+valeu, pessoal

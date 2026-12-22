@@ -1,0 +1,36 @@
+name: espiao-meta-ads
+title: "Espião Meta Ads"
+display_name: "Espião Meta Ads"
+description: >
+  Squad de inteligência competitiva para Meta Ads. Executa scraping da Facebook Ads Library
+  com a skill espionar-concorrente-full, analisa os criativos e copies dos concorrentes,
+  detecta padrões estratégicos e gera recomendações acionáveis para Wil superar a concorrência.
+version: "1.0.0"
+created: "2026-05-02"
+mode: alta-performance
+icon: "🕵️"
+
+skills:
+  - web_search
+  - web_fetch
+  - espionar-concorrente-full
+
+data:
+  - pipeline/data/research-brief.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+
+agents:
+  - id: bruno-browser
+    path: ./agents/bruno-browser.agent.md
+  - id: iris-inteligencia
+    path: ./agents/iris-inteligencia.agent.md
+  - id: sofia-strategia
+    path: ./agents/sofia-strategia.agent.md
+  - id: vera-veredito
+    path: ./agents/vera-veredito.agent.md

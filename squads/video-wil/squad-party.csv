@@ -1,0 +1,6 @@
+id,name,role,agent_file
+roteirista,Roteirista,Criação e reescrita de roteiros para todos os formatos de vídeo,agents/roteirista.agent.md
+gerador-avatar,Gerador de Avatar,Geração de vídeo com avatar de IA via HeyGen API a partir do roteiro aprovado,agents/gerador-avatar.agent.md
+video-editor,Video Editor,Edição premium + legendas animadas + corte automático de Shorts/Reels,agents/video-editor.agent.md
+tradutor-dubber,Marina Tradutora,Tradução do roteiro e geração de voz dublada com clonagem da voz do Wil (F5-TTS / XTTS v2),agents/tradutor-dubber.agent.md
+lipsync-agent,Lucas Lipsync,Sincronização labial com Wav2Lip local (MPS no M4) em chunks de 60s,agents/lipsync-agent.agent.md

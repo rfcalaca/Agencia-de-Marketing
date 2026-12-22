@@ -1,0 +1,9 @@
+id,name,role,agent_file
+estrategista,Estrategista,Planejamento editorial e pauta semanal,agents/estrategista.agent.md
+pesquisador,Pesquisador,Pesquisa de domínio e coleta de dados,agents/pesquisador.agent.md
+hookwriter,Hook Writer,Criação de hooks e títulos de alta conversão,agents/hookwriter.agent.md
+redator-instagram,Redator Instagram,Produção de carrosséis e roteiros de Reels,agents/redator-instagram.agent.md
+designer-carrossel,Designer de Carrossel,Geração de slides HTML/CSS e exportação de imagens PNG,agents/designer-carrossel.agent.md
+video-composer,Video Composer,Composição de vídeo MP4 para YouTube Shorts a partir dos slides PNG,agents/video-composer.agent.md
+revisor,Revisor,Controle de qualidade e aprovação de conteúdo,agents/revisor.agent.md
+publicador-instagram,Publicador Multicanal,Publicação e agendamento no Instagram + Facebook + YouTube + LinkedIn + X via upload-post.com,agents/publicador-instagram.agent.md

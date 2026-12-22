@@ -1,0 +1,6 @@
+id,name,title,icon,execution,path
+marco-metrics,Marco Metrics,Coletor de Dados Meta Ads API,📡,subagent,./agents/marco-metrics.agent.md
+dante-dados,Dante Dados,Analista de Performance de Campanhas,📊,subagent,./agents/dante-dados.agent.md
+carlos-criativo,Carlos Criativo,Analista de Criativos,🎬,subagent,./agents/carlos-criativo.agent.md
+estela-estrategia,Estela Estratégia,Estrategista de Tráfego,🧭,inline,./agents/estela-estrategia.agent.md
+vera-veredito,Vera Veredito,Revisora de Relatórios,✅,inline,./agents/vera-veredito.agent.md

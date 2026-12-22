@@ -1,0 +1,5 @@
+id,name,title,icon,path,execution,role
+andre-auditor,André Auditor,Google Ads Data Collector,🔍,./agents/andre-auditor.agent.md,subagent,Coleta dados de campanhas via API Google Ads para múltiplas contas
+bruno-bi,Bruno BI,Performance Analyst,📈,./agents/bruno-bi.agent.md,subagent,Analisa performance das campanhas e gera relatório executivo + completo
+tiago-telegram,Tiago Telegram,Notification Dispatcher,📣,./agents/tiago-telegram.agent.md,inline,Envia relatório resumido e alertas via Telegram
+carlos-comandos,Carlos Comandos,Campaign Action Executor,⚡,./agents/carlos-comandos.agent.md,inline,Executa comandos diretos na API Google Ads (ativar/pausar/ajustar)

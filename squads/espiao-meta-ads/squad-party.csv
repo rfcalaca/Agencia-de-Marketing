@@ -1,0 +1,5 @@
+id,name,title,icon,path,execution
+bruno-browser,Bruno Browser,Operador de Scraping,🔫,./agents/bruno-browser.agent.md,subagent
+iris-inteligencia,Íris Inteligência,Analista de Anúncios,📊,./agents/iris-inteligencia.agent.md,subagent
+sofia-strategia,Sofia Stratégia,Estrategista de Contra-ataque,🎯,./agents/sofia-strategia.agent.md,inline
+vera-veredito,Vera Veredito,Revisora de Inteligência,✅,./agents/vera-veredito.agent.md,inline

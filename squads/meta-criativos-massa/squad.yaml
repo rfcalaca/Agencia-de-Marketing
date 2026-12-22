@@ -1,0 +1,35 @@
+name: meta-criativos-massa
+display_name: Meta Criativos em Massa
+description: Pipeline para geração em massa de criativos estáticos para Meta Ads — hooks, brief visual, geração de imagens via NanoBanana e copy completa para cada criativo.
+version: "1.0"
+
+skills:
+  - playwright
+
+pipeline:
+  steps:
+    - step-01-checkpoint-config
+    - step-02-bruno-brief
+    - step-03-hugo-hook
+    - step-04-checkpoint-hooks
+    - step-05-clara-criativo
+    - step-06-checkpoint-prompts
+    - step-07-nano-executor
+    - step-08-checkpoint-criativos
+    - step-09-vera-variacao
+    - step-10-rita-revisao
+    - step-11-checkpoint-final
+
+agents:
+  - id: bruno-brief
+    path: ./agents/bruno-brief.agent.md
+  - id: hugo-hook
+    path: ./agents/hugo-hook.agent.md
+  - id: clara-criativo
+    path: ./agents/clara-criativo.agent.md
+  - id: nano-executor
+    path: ./agents/nano-executor.agent.md
+  - id: vera-variacao
+    path: ./agents/vera-variacao.agent.md
+  - id: rita-revisao
+    path: ./agents/rita-revisao.agent.md

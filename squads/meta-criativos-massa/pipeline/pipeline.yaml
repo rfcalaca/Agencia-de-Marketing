@@ -1,0 +1,61 @@
+name: "meta-criativos-massa"
+version: "1.0.0"
+
+entry: steps/step-01-checkpoint-config.md
+
+steps:
+  - id: step-01-checkpoint-config
+    file: steps/step-01-checkpoint-config.md
+    type: checkpoint
+    next: step-02-bruno-brief
+
+  - id: step-02-bruno-brief
+    file: steps/step-02-bruno-brief.md
+    agent: bruno-brief
+    next: step-03-hugo-hook
+
+  - id: step-03-hugo-hook
+    file: steps/step-03-hugo-hook.md
+    agent: hugo-hook
+    next: step-04-checkpoint-hooks
+
+  - id: step-04-checkpoint-hooks
+    file: steps/step-04-checkpoint-hooks.md
+    type: checkpoint
+    next: step-05-clara-criativo
+
+  - id: step-05-clara-criativo
+    file: steps/step-05-clara-criativo.md
+    agent: clara-criativo
+    next: step-06-checkpoint-prompts
+
+  - id: step-06-checkpoint-prompts
+    file: steps/step-06-checkpoint-prompts.md
+    type: checkpoint
+    next: step-07-nano-executor
+
+  - id: step-07-nano-executor
+    file: steps/step-07-nano-executor.md
+    agent: nano-executor
+    next: step-08-checkpoint-criativos
+
+  - id: step-08-checkpoint-criativos
+    file: steps/step-08-checkpoint-criativos.md
+    type: checkpoint
+    next: step-09-vera-variacao
+
+  - id: step-09-vera-variacao
+    file: steps/step-09-vera-variacao.md
+    agent: vera-variacao
+    next: step-10-rita-revisao
+
+  - id: step-10-rita-revisao
+    file: steps/step-10-rita-revisao.md
+    agent: rita-revisao
+    on_reject: step-05-clara-criativo
+    next: step-11-checkpoint-final
+
+  - id: step-11-checkpoint-final
+    file: steps/step-11-checkpoint-final.md
+    type: checkpoint
+    next: null
